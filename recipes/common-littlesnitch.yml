@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+
+type: script
+snippets:
+  - |
+    # **RUN MANUAL-DEPENDABOT**
+    wget https://obdev.at/downloads/littlesnitch-linux/littlesnitch-1.1.1-1.x86_64.rpm -O /tmp/littlesnitch.rpm
+    mkdir -p /tmp/littlesnitch
+    # rpm -i --nosignature --root /tmp/littlesnitch --noscripts /tmp/littlesnitch.rpm
+
+    cd /tmp/littlesnitch
+    rpm2cpio /tmp/littlesnitch.rpm | cpio -idmv
+
+    cp --recursive /tmp/littlesnitch/*  /
+    
+    cp /tmp/littlesnitch/usr/lib/systemd/system/littlesnitch.service /etc/systemd/system/

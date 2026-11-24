@@ -1,0 +1,32 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+
+type: script
+snippets:
+  - |
+    # Não é possível remover o pacote fedora-logos.
+    # Remover arquivos individualmente
+    rm -rf /usr/share/backgrounds/fedora-workstation
+    rm -rf /usr/share/backgrounds/gnome
+
+    rm /usr/share/pixmaps/com.intel.media_driver.svg
+    rm /usr/share/pixmaps/com.intel.vaapi_driver.svg
+    rm /usr/share/pixmaps/fedora-logo.png
+    rm /usr/share/pixmaps/fedora_logo_med.png
+    rm /usr/share/pixmaps/fedora-logo-small.png
+    # rm /usr/share/pixmaps/fedora-logo-sprite.png
+    rm /usr/share/pixmaps/fedora_whitelogo.svg
+    rm /usr/share/pixmaps/htop.png
+    rm /usr/share/pixmaps/kasumi.png
+    rm /usr/share/pixmaps/poweredby.png
+    rm /usr/share/pixmaps/sane.png
+
+    # Muita coisa sem uso que não está ligado a nenhum pacote
+    rm  -rf /usr/share/fonts/google-noto
+    rm  -rf /usr/share/fonts/google-noto-color-emoji-fonts
+    rm  -rf /usr/share/fonts/google-noto-emoji-fonts
+    rm  -rf /usr/share/fonts/google-noto-sans-cjk-fonts
+    rm  -rf /usr/share/fonts/google-noto-sans-cjk-vf-fonts
+    rm  -rf /usr/share/fonts/google-noto-sans-mono-cjk-vf-fonts
+    rm  -rf /usr/share/fonts/google-noto-serif-cjk-vf-fonts
+    rm  -rf /usr/share/fonts/google-noto-vf

@@ -1,0 +1,12 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+
+type: script
+snippets:
+  - |
+    # Evitar usar pacotes para instalar coisas simples que acabam "sujando" o OS e estão desatualizados
+    # **RUN MANUAL-DEPENDABOT**
+    wget https://github.com/ubuntu/yaru/archive/refs/tags/27.04.0.zip -O /tmp/icones.zip
+    unzip -q /tmp/icones.zip "yaru-27.04.0/icons/Yaru/*" -d "/tmp"
+
+    cp -R /tmp/yaru-27.04.0/icons /usr/share

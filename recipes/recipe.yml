@@ -1,0 +1,102 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+
+name: caOS
+description: Sistema Operacional pessoal baseado em bootc caOS.
+
+base-image: ghcr.io/ublue-os/silverblue-main
+image-version: 45
+
+# Instalar os pacotes extras antes de realizar a limpeza de pacotes em common-dnf
+modules:
+  - from-file: common-clean.yml
+  - from-file: common-fonts.yml
+  - from-file: common-yaru.yml
+
+  - type: script
+    snippets:
+      - |
+        dnf -y install cabextract xorg-x11-font-utils
+        rpm -i --nodigest --nofiledigest --nosignature https://downloads.sourceforge.net/project/mscorefonts2/rpms/msttcore-fonts-installer-2.6-1.noarch.rpm
+
+  - type: rpm-ostree
+    repos:
+      - vscode.repo
+      - https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
+    keys:
+      - https://brave-browser-rpm-release.s3.brave.com/brave-core.asc
+      - https://packages.microsoft.com/keys/microsoft.asc
+    optfix:
+      - brave.com
+    install:
+      - brave-origin
+      - code
+
+  - from-file: common-littlesnitch.yml
+  - from-file: common-dnf.yml
+  - from-file: common-flatpaks.yml
+  - from-file: common-systemd.yml
+
+  - type: gnome-extensions
+    install:
+      - 9975 # Better Tray Icons
+        # https://extensions.gnome.org/extension/9975/dash-to-dock/
+      - 307 # Dash-to-Dock
+        # https://extensions.gnome.org/extension/307/dash-to-dock/
+        # You can also specify PK ID number from the extension URL
+
+  # Ambiente pronto, software instalado. Ajustar o OS
+  - type: files
+    files:
+      - source: system
+        destination: / # copies 'files/system/*'' into image's root folder '/'
+
+  - type: script
+    snippets:
+      - |
+        ### Substitui referência HTTP -> HTTPS #########################################
+        sed -i 's/http:/https:/g' /usr/lib/NetworkManager/conf.d/20-connectivity-fedora.conf
+
+  - type: script
+    snippets:
+      - |
+        ### Configurações de login #####################################################
+        authselect select local with-faillock without-nullok with-silent-lastlog --force
+
+  - type: script
+    snippets:
+      - |
+        # Arquivos de configuração indesejados
+        rm /etc/yum.repos.d/negativo17-fedora-multimedia.repo
+        rm /etc/yum.repos.d/_copr_rok-cdemu.repo
+        rm /etc/yum.repos.d/_copr_ublue-os-akmods.repo
+
+        rm /etc/xdg/autostart/at-spi-dbus-bus.desktop
+        rm /etc/xdg/autostart/geoclue-demo-agent.desktop
+        rm /etc/xdg/autostart/ibus-mozc-launch-xwayland.desktop
+
+  - type: script
+    snippets:
+      - |
+        # Hide Desktop Files. Hidden removes mime associations
+        for file in htop; do
+            if [[ -f "/usr/share/applications/$file.desktop" ]]; then
+                sed -i 's@\[Desktop Entry\]@\[Desktop Entry\]\nHidden=true@g' /usr/share/applications/"$file".desktop
+            fi
+        done
+
+  - type: os-release
+    properties:
+      NAME: "uBlue caOS"
+      PRETTY_NAME: "uBlue caOS (Silverblue)"
+      HOME_URL: "https://github.com/portfolio-2026br/caOS"
+      CODE_NAME: caOS
+
+  - type: script
+    snippets:
+      - |
+        VERSAO=$(cat /usr/lib/os-release | grep "OSTREE_VERSION=" | cut -d= -f2- | tr -d "\"'")
+        sed -i "s|^PRETTY_NAME=.*|PRETTY_NAME=\"uBlue caOS (Silverblue: ${VERSAO})\"|" /usr/lib/os-release
+
+  # Proper policy & signing files for signed images
+  - type: signing

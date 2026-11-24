@@ -1,0 +1,71 @@
+# Permissões
+#   flatpak override --user --show org.videolan.VLC
+
+# Testado
+flatpak info --show-permissions com.dropbox.Client # Precisa de X11
+flatpak override --user \
+    --unshare=ipc \
+    --nofilesystem=home \
+    --filesystem=~/Dropbox \  # filesystems=/tmp;+ as três abaixo
+    --filesystem=~/.dropbox \
+    --filesystem=~/.dropbox-dist \
+    com.dropbox.Client
+
+# VIGIAR: parse em arquivos perigosos
+flatpak override --user \
+    --unshare=ipc \
+    --nosocket=fallback-x11 \
+    org.gnome.Papers
+
+# VIGIAR: parse em arquivos perigosos
+# Será que precisa mesmo de IPC ou pulseaudio?
+flatpak override --user \
+    --unshare=ipc \
+    --unshare=network \
+    --nosocket=fallback-x11 \
+    --nosocket=pulseaudio \
+    --nodevice=dri \
+    org.gnome.NautilusPreviewer
+
+flatpak override --user \
+    --unshare=ipc \
+    --unshare=network \
+    --nosocket=fallback-x11 \
+    --nosocket=session-bus \
+    --nodevice=dri \
+    org.gnome.clocks
+
+flatpak override --user \
+    --unshare=ipc \
+    --nosocket=fallback-x11 \
+    --nofilesystem=home \
+    --filesystem=home:ro \
+    org.gnome.TextEditor
+
+flatpak override --user \
+    --unshare=ipc \
+    --nosocket=fallback-x11 \
+    com.github.neithern.g4music
+
+# VIGIAR: parse em arquivos perigosos
+flatpak override --user \
+    --unshare=ipc \
+    --nosocket=fallback-x11 \
+    --nofilesystem=host \
+    --filesystem=host:ro \
+    org.gnome.Loupe
+
+7 + 10
+
+      - com.github.tchx84.Flatseal
+      - io.github.peazip.PeaZip # VIGIAR: parse em arquivos perigosos
+      - org.gimp.GIMP           # VIGIAR: parse em arquivos perigosos
+      - org.gnome.Calculator
+      - org.gnome.Calendar
+      - org.gnome.Logs
+      - org.gnome.Snapshot
+      - org.libreoffice.LibreOffice  # VIGIAR: parse em arquivos perigosos
+      - org.videolan.VLC             # VIGIAR: parse em arquivos perigosos
+
+      # Extensions (não é GNOME)
+      - com.mattjakeman.ExtensionManager

@@ -1,0 +1,36 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+
+type: default-flatpaks
+configurations:
+  - scope: user
+    repo:
+      title: Flathub (user)
+  - notify: true
+    scope: system
+    repo:
+      title: Flathub (system)
+
+    install: # system flatpaks, all users will have and cannot remove
+      - com.dropbox.Client
+      - com.github.neithern.g4music
+      - com.github.tchx84.Flatseal
+      - io.github.peazip.PeaZip
+      - org.gimp.GIMP
+      - org.gnome.Calculator
+      - org.gnome.Calendar
+      - org.gnome.clocks
+      - org.gnome.Logs
+      - org.gnome.Loupe
+      - org.gnome.NautilusPreviewer
+      - org.gnome.Papers
+      - org.gnome.Snapshot
+      - org.gnome.TextEditor
+      - org.libreoffice.LibreOffice
+      - org.videolan.VLC
+
+      # Gerenciador de extensões (provedor não é o GNOME)
+      - com.mattjakeman.ExtensionManager
+
+      # Gerenciador de pacotes
+      - io.github.kolunmi.Bazaar
