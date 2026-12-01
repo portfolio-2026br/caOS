@@ -9,6 +9,7 @@ install:
     - htop
     - just
     # Eu testei a instalação do Yaru, mas no final conclui que preciso apenas dos ícones
+    - yaru-icon-theme
 
 remove:
   packages:

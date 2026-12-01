@@ -11,9 +11,11 @@ sudo cp ~/.config/monitors.xml /etc/xdg/monitors.xml
 
 # Usar Yaru como tema ############################################
 gsettings set org.gnome.desktop.interface icon-theme 'Yaru'
-gsettings set org.gnome.desktop.interface gtk-theme 'Yaru'
-# gsettings set org.gnome.desktop.wm.preferences theme 'Yaru'
 gsettings set org.gnome.desktop.interface cursor-theme 'Yaru'
+# Usar apenas os ícones Yaru
+# gsettings set org.gnome.desktop.interface gtk-theme 'Yaru'
+# gsettings set org.gnome.desktop.wm.preferences theme 'Yaru' original era 'Adwaita'
+#   gsettings reset org.gnome.desktop.wm.preferences theme
 
 # Ajustes gerais ###############################################################
 gsettings set org.gnome.desktop.wm.preferences button-layout ':minimize,maximize,close'

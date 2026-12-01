@@ -11,7 +11,6 @@ image-version: 45
 modules:
   - from-file: common-clean.yml
   - from-file: common-fonts.yml
-  - from-file: common-yaru.yml
 
   - type: script
     snippets:
@@ -34,6 +33,7 @@ modules:
 
   - from-file: common-littlesnitch.yml
   - from-file: common-dnf.yml
+  - from-file: common-yaru.yml
   - from-file: common-flatpaks.yml
   - from-file: common-systemd.yml
 

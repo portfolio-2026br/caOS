@@ -6,7 +6,9 @@ snippets:
   - |
     # Evitar usar pacotes para instalar coisas simples que acabam "sujando" o OS e estão desatualizados
     # **RUN MANUAL-DEPENDABOT**
-    wget https://github.com/ubuntu/yaru/archive/refs/tags/27.04.0.zip -O /tmp/icones.zip
-    unzip -q /tmp/icones.zip "yaru-27.04.0/icons/Yaru/*" -d "/tmp"
+    #    wget https://github.com/ubuntu/yaru/archive/refs/tags/27.04.0.zip -O /tmp/icones.zip
+    #    unzip -q /tmp/icones.zip "yaru-27.04.0/icons/Yaru/*" -d "/tmp"
 
-    cp -R /tmp/yaru-27.04.0/icons /usr/share
+    #    cp -R /tmp/yaru-27.04.0/icons /usr/share
+    # Embora o arquivo forneça a última versão dos ícones, o resultado não ficou bom sem instalação do pacote.
+    echo "Não funcionou, mas eu gostei da ideia!"
