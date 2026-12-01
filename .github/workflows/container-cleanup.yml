@@ -14,6 +14,12 @@ jobs:
 
     name: Delete old OCI images
     steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+          secure-registry: true
+
       - uses: snok/container-retention-policy@v3.1.0
         with:
           account: user
