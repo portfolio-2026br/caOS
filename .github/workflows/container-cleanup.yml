@@ -20,7 +20,7 @@ jobs:
           egress-policy: audit
           secure-registry: true
 
-      - uses: snok/container-retention-policy@v3.1.0
+      - uses: snok/container-retention-policy@d3bdcf5ce9b05f685154e4a16c39233b245e3d53 # v3.1.0
         with:
           account: user
           token: ${{ github.token }}
