@@ -1,24 +1,102 @@
-# Permissões
-#   flatpak override --user --show org.videolan.VLC
+# As permissões de acesso a diretórios NÃO ESTÃO FUNCIONANDO muito bem:
+# - pelo contrário.
+# Ajuda com comandos para visualizar permissões
+#   flatpak permission-show org.gnome.TextEditor
 
-# Testado
-flatpak info --show-permissions com.dropbox.Client # Precisa de X11
+# AÇÕES
+# - remover fallback X11 de todos os flatpaks em que X11 não for obrigatório;
+# - remover networking se não for essencial
+# - limitar o acesso a disco (o do Dropbox, por exemplo, parece muito adequado)
+#   - controle de acesso no Dropbox ficou bom (testei acessar pasta .ssh e falhou)
+
+# O org.gnome.TextEditor parece ser a melhor estratégia para bloquear acesso ao FS
+# - listar arquivos de dentro do app NÃO funciona, mas salvar arquivos FUNCIONA.
+# - navegador de arquivos na GUI FUNCIONA.
+# - adicionar algo como `--filesystem=host:ro` NÃO funciona nem parece necessário
+
+# ── Acesso ao sistema de arquivos ─────────────────────────────────────────────
+# -> Precisa de X11
+#    filesystems=/tmp;+ as três abaixo
 flatpak override --user \
     --unshare=ipc \
     --nofilesystem=home \
-    --filesystem=~/Dropbox \  # filesystems=/tmp;+ as três abaixo
+    --filesystem=~/Dropbox \
     --filesystem=~/.dropbox \
     --filesystem=~/.dropbox-dist \
     com.dropbox.Client
 
-# VIGIAR: parse em arquivos perigosos
+flatpak override --user \
+    --unshare=ipc \
+    --nosocket=fallback-x11 \
+    --nofilesystem=host \
+    org.gnome.TextEditor
+
+# ── Apps que realizam tarefas seguras ─────────────────────────────────────────
+flatpak override --user \
+    --unshare=ipc \
+    --unshare=network \
+    --nosocket=fallback-x11 \
+    --nosocket=session-bus \
+    --nodevice=dri \
+    org.gnome.clocks
+
+flatpak override --user \
+    --unshare=ipc \
+    --nosocket=fallback-x11 \
+    com.github.neithern.g4music
+
+flatpak override --user \
+    --unshare=ipc \
+    --unshare=network \
+    --nosocket=fallback-x11 \
+    org.gnome.Calculator
+
+flatpak override --user \
+    --unshare=ipc \
+    --unshare=network \
+    --nosocket=fallback-x11 \
+    org.gnome.Calendar
+
+flatpak override --user \
+    --unshare=ipc \
+    --nosocket=x11 \
+    --nosocket=fallback-x11 \
+    org.gnome.Logs
+
+flatpak override --user \
+    --unshare=ipc \
+    --nosocket=fallback-x11 \
+    org.gnome.Snapshot
+
+flatpak override --user \
+    --unshare=ipc \
+    --nosocket=fallback-x11 \
+    com.mattjakeman.ExtensionManager
+
+flatpak override --user \
+    --unshare=ipc \
+    --nosocket=fallback-x11 \
+    io.github.kolunmi.Bazaar
+
+flatpak override --user \
+    --unshare=ipc \
+    --nosocket=x11 \
+    --nosocket=fallback-x11 \
+    com.github.tchx84.Flatseal
+
+# ── VIGIAR: parse em arquivos desconhecidos e/ou perigosos ────────────────────
+flatpak override --user \
+    --unshare=ipc \
+    --nosocket=fallback-x11 \
+    --nofilesystem=host \
+    org.gnome.Loupe
+
 flatpak override --user \
     --unshare=ipc \
     --nosocket=fallback-x11 \
     org.gnome.Papers
 
-# VIGIAR: parse em arquivos perigosos
-# Será que precisa mesmo de IPC ou pulseaudio?
+# ===> Será que precisa mesmo de IPC ou pulseaudio?
 flatpak override --user \
     --unshare=ipc \
     --unshare=network \
@@ -31,41 +109,59 @@ flatpak override --user \
     --unshare=ipc \
     --unshare=network \
     --nosocket=fallback-x11 \
-    --nosocket=session-bus \
-    --nodevice=dri \
-    org.gnome.clocks
-
-flatpak override --user \
-    --unshare=ipc \
-    --nosocket=fallback-x11 \
-    --nofilesystem=home \
-    --filesystem=home:ro \
-    org.gnome.TextEditor
-
-flatpak override --user \
-    --unshare=ipc \
-    --nosocket=fallback-x11 \
-    com.github.neithern.g4music
-
-# VIGIAR: parse em arquivos perigosos
-flatpak override --user \
-    --unshare=ipc \
-    --nosocket=fallback-x11 \
+    --nodevice=all \
     --nofilesystem=host \
-    --filesystem=host:ro \
-    org.gnome.Loupe
+    --filesystem=xdg-download \
+    org.gimp.GIMP
 
-7 + 10
+flatpak override --user \
+    --unshare=ipc \
+    --unshare=network \
+    --nosocket=fallback-x11 \
+    --nosocket=cups \
+    --nofilesystem=host \
+    --filesystem=xdg-download \
+    org.libreoffice.LibreOffice
 
-      - com.github.tchx84.Flatseal
-      - io.github.peazip.PeaZip # VIGIAR: parse em arquivos perigosos
-      - org.gimp.GIMP           # VIGIAR: parse em arquivos perigosos
-      - org.gnome.Calculator
-      - org.gnome.Calendar
-      - org.gnome.Logs
-      - org.gnome.Snapshot
-      - org.libreoffice.LibreOffice  # VIGIAR: parse em arquivos perigosos
-      - org.videolan.VLC             # VIGIAR: parse em arquivos perigosos
+flatpak override --user \
+    --unshare=ipc \
+    --nosocket=fallback-x11 \
+    --disallow=multiarch \
+    --nofilesystem=host \
+    --filesystem=xdg-download \
+    io.github.peazip.PeaZip
 
-      # Extensions (não é GNOME)
-      - com.mattjakeman.ExtensionManager
+# Precisa IPC e X11
+flatpak override --user \
+    --unshare=network \
+    --nodevice=all \
+    --nofilesystem=host \
+    --filesystem=xdg-download \
+    org.videolan.VLC
+
+# ── FIM ───────────────────────────────────────────────────────────────────────
+# Um prova de uso que demonstra que NÃO está funcionando do jeito que eu esperava
+flatpak override --user --reset org.gnome.Loupe
+flatpak override --user --reset org.libreoffice.LibreOffice
+
+# Os dois estão como vieram de fábrica:
+$ flatpak override --user --show org.gnome.Loupe
+[nada]
+
+$ flatpak override --user --show org.libreoffice.LibreOffice
+[nada]
+
+# Os manifestos, com relação ao acesso a disco, parecem iguais. Contudo:
+# - Os dois acessam arquivos no host, mas um deles finge que não! Como é possivel?
+
+$ flatpak run --command=ls org.libreoffice.LibreOffice
+bin  Documentos  Downloads  Dropbox  Imagens  Músicas  Portfolio  ProgramasRFB	pt
+
+$ flatpak run --command=ls org.gnome.Loupe
+[nada]
+
+# Resetar todos os apps instalados
+for i in $(flatpak list --app --columns=application); do
+    echo "Iteration $i"
+    flatpak override --user --reset "$i"
+done
