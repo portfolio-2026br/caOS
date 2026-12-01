@@ -27,8 +27,61 @@ jobs:
       - name: Harden Runner
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
-          egress-policy: audit
-          secure-registry: true
+          egress-policy: block
+          allowed-endpoints: >
+            *.fcix.net:443
+            *.fcix.net:80
+            *.osuosl.org:443
+            api.github.com:443
+            auth.docker.io:443
+            brave-browser-rpm-release.s3.brave.com:443
+            cdn.extensions.gnome.org:443
+            cfhcable.dl.sourceforge.net:443
+            cfhcable.dl.sourceforge.net:80
+            codecs.fedoraproject.org:443
+            copr-pulp-prod.s3.amazonaws.com:443
+            cytranet-dal.dl.sourceforge.net:443
+            cytranet-dal.dl.sourceforge.net:80
+            cytranet.dl.sourceforge.net:443
+            cytranet.dl.sourceforge.net:80
+            d2lzkl7pfhq30w.cloudfront.net:443
+            download.copr.fedorainfracloud.org:443
+            downloads.sourceforge.net:443
+            downloads.sourceforge.net:80
+            extensions.gnome.org:443
+            fedora.mirror.constant.com:443
+            fedora.mirror.constant.com:80
+            fedoraproject-updates-archive.fedoraproject.org:443
+            flathub.org:443
+            fonts.google.com:443
+            fonts.gstatic.com:443
+            ghcr.io:443
+            gigenet.dl.sourceforge.net:443
+            gigenet.dl.sourceforge.net:80
+            github.com:443
+            mirror.math.princeton.edu:443
+            mirror.math.princeton.edu:80
+            mirrors.fedoraproject.org:443
+            mirrors.mit.edu:443
+            negativo17.org:443
+            netactuate.dl.sourceforge.net:443
+            netactuate.dl.sourceforge.net:80
+            obdev.at:443
+            packages.microsoft.com:443
+            packages.redhat.com:443
+            phoenixnap.dl.sourceforge.net:443
+            phoenixnap.dl.sourceforge.net:80
+            pkg-containers.githubusercontent.com:443
+            psychz.dl.sourceforge.net:443
+            psychz.dl.sourceforge.net:80
+            pubmirror1.math.uh.edu:443
+            pubmirror1.math.uh.edu:80
+            raw.githubusercontent.com:443
+            registry-1.docker.io:443
+            rekor.sigstore.dev:443
+            release-assets.githubusercontent.com:443
+            schema.blue-build.org:443
+            tuf-repo-cdn.sigstore.dev:443
 
       # the build is fully handled by the reusable github action
       - name: Build Custom Image
