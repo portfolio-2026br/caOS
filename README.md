@@ -1,29 +1,36 @@
 # caOS
 
-Esta é minha distro Linux de uso pessoal baseada no **Universal Blue**. Ao usar _hardening_ e configurações _default_
-auditadas é possível criar um sistema mais limpo, seguro e personalizado.
+Distribuição Linux de uso pessoal baseada no **Universal Blue**.
 
-O caOS é o Fedora distribuído como imagem de contêiner.
-`caOS` é uma imagem OCI inicializável criada no GitHub a partir do Fedora Silverblue, disponível no `ghcr.io` e
-implantada com o `rpm-ostree`.
+O `caOS` é uma imagem de contêiner OCI inicializável criada no GitHub a partir do Fedora Silverblue, disponível em
+`ghcr.io` e implantada com o `rpm-ostree`.
 
-Este sistema operacional é extremamente versátil graças à utilização de imagens OCI. As imagens OCI nos permitem
-configurar o sistema de acordo com as necessidades específicas, mantendo, ao mesmo tempo, um ambiente estável.
+Usar imagens OCI oferece versatilidade ao nos permitir configurar o sistema de acordo com necessidades específicas,
+mantendo, ao mesmo tempo, um ambiente estável. Ao usar _hardening_ e configurações _default_ auditadas é possível criar
+um sistema mais limpo, seguro e personalizado.
 
 No futuro seria interessante basear a distro no
 [Fedora Hummingbird](https://fedoramagazine.org/fedora-hummingbird-linux-taking-the-hummingbird-model-to-the-full-os/).
 
-Como o projeto [ublue-os/image-template](https://github.com/ublue-os/image-template) não suporta uma política rigorosa
-de assinatura de _bootc_ (strict bootc signature policy), eu migrei o _build_ para o projeto **BlueBuild**.
+## Casos de Uso
+
+Além do uso em computadores pessoais por usuários preocupados com a segurança e a privacidade, é possível:
+
+- utilizar em laboratórios de informática de instituições de ensino;
+- criar versões derivadas para utilizações específicas, tais como centrais de atendimento, sistemas de ponto de venda,
+  atendentes em clínicas de saúde e postos de saúde (SUS):
+  - locais onde a personalização, a segurança, a resistência, a baixa manutenção e a durabilidade são essenciais.
 
 ## Situação Atual
 
 As images OCI produzidas por este repositório são listadas em:
 <https://github.com/portfolio-2026br/caOS/pkgs/container/caos>.
 
-O "novo" sistema operacional funciona adequadamente:
+O "novo" sistema operacional funciona e já está sendo usado diariamente em um notebook Acer:
 
 <div id="Tela do OS" align="center">
+
+![Kernel](images/Kernel.png)
 
 ![Sistema Funcionando](images/Info.png)
 
@@ -46,7 +53,7 @@ de malware e DoT.
 
 </div>
 
-## Para migrar para meu OS
+## Para migrar para o caOS
 
 A partir de uma máquina com uma versão atômica do Fedora instalada:
 

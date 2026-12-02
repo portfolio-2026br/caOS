@@ -13,5 +13,5 @@ snippets:
     rpm2cpio /tmp/littlesnitch.rpm | cpio -idmv
 
     cp --recursive /tmp/littlesnitch/*  /
-    
+
     cp /tmp/littlesnitch/usr/lib/systemd/system/littlesnitch.service /etc/systemd/system/
