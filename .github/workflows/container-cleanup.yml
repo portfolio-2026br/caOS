@@ -2,7 +2,7 @@ name: Cleanup
 on:
   workflow_dispatch:
   schedule:
-    - cron: "23 23 * * *" # build at 23:23 UTC every day
+    - cron: "23 03 * * *" # build at 03:23 UTC every day
 
 jobs:
   clean:
