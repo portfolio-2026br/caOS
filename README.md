@@ -45,11 +45,19 @@ As imagens são assinadas digitalmente e a assinatura é reconhecida pelo sistem
 </div>
 
 Um sistema operacional que vem com `brave-origin` e `littesnitch` pré-instalados de fábrica, com DNS seguro via filtro
-de malware e DoT.
+de malware e DoT:
 
 <div id="Seguro" align="center">
 
 ![Ambiente Seguro](images/Seguro.png)
+
+</div>
+
+E que pode ser expandido usando flatpaks ou a Toolbox:
+
+<div id="Packet Tracer" align="center">
+
+![Executando o Packet Tracer](images/PacketTracer.png)
 
 </div>
 
