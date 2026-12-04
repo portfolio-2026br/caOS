@@ -26,7 +26,9 @@ Além do uso em computadores pessoais por usuários preocupados com a segurança
 As images OCI produzidas por este repositório são listadas em:
 <https://github.com/portfolio-2026br/caOS/pkgs/container/caos>.
 
-O "novo" sistema operacional funciona e já está sendo usado diariamente em um notebook Acer:
+### Comissionado e Funcionando
+
+O caOS está sendo usado diariamente em um notebook Acer:
 
 <div id="Tela do OS" align="center">
 
@@ -36,6 +38,8 @@ O "novo" sistema operacional funciona e já está sendo usado diariamente em um 
 
 </div>
 
+### Assinado Digitalmente
+
 As imagens são assinadas digitalmente e a assinatura é reconhecida pelo sistema:
 
 <div id="Assinado Digitalmente" align="center">
@@ -43,6 +47,8 @@ As imagens são assinadas digitalmente e a assinatura é reconhecida pelo sistem
 ![Assinado Digitalmente](images/Sign.png)
 
 </div>
+
+### Segurança By Design
 
 Um sistema operacional que vem com `brave-origin` e `littesnitch` pré-instalados de fábrica, com DNS seguro via filtro
 de malware e DoT:
@@ -53,6 +59,8 @@ de malware e DoT:
 
 </div>
 
+### Personalizável
+
 E que pode ser expandido usando flatpaks ou a Toolbox:
 
 <div id="Packet Tracer" align="center">
@@ -60,6 +68,9 @@ E que pode ser expandido usando flatpaks ou a Toolbox:
 ![Executando o Packet Tracer](images/PacketTracer.png)
 
 </div>
+
+_Nota_: o Packet Tracer é um programa proprietário suportado em pouquíssimas distribuições Linux. Aqui está sendo
+executado em Ubuntu 24.04 em uma Toolbox.
 
 ## Para migrar para o caOS
 
@@ -94,13 +105,11 @@ A partir de uma máquina com uma versão atômica do Fedora instalada:
 
 Por segurança, eu desabilitei as atualizações automáticas. Para atualizar o OS, execute:
 
-- `rpm-ostree upgrade`.
-- Ou `sudo bootc upgrade`.
+- `sudo bootc upgrade`.[^1]
 
 Para verificar se existem atualizações disponíveis, execute:
 
-- `rpm-ostree upgrade --check`;
-- Ou `sudo bootc upgrade --check`. Não funciona se existirem pacotes `layered`.
+- `sudo bootc upgrade --check`.[^1]
 
 ## Verificação
 
@@ -114,3 +123,13 @@ cosign verify --key cosign.pub ghcr.io/portfolio-2026br/caos
 ## Próximos Passos
 
 - Copiar hardening da distro `secureblue`;
+
+### Pontos a Melhorar
+
+- Com o uso de contêiner OCI inicializável e somente leitura como mecanismo de instalação do sistema operacional:
+  - as atualizações custumam ser maiores que ao usar a estratégia de atualização pontual de pacotes;
+  - **PERDE-SE** as notas sobre o quê está sendo atualizado e o porquê.
+
+[^1]:
+    Este comando não funciona se pacotes `layered` existirem. Pacotes `layered` são RPMs adicionados à imagem base do
+    sistema com rpm-ostree, em vez de fazerem parte da imagem original.
