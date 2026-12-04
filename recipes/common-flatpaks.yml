@@ -6,6 +6,12 @@ configurations:
   - scope: user
     repo:
       title: Flathub (user)
+
+    install:
+      # Usuário é livre para usar ou trocar
+      - app.rufin.rufin
+      - org.gimp.GIMP
+
   - notify: true
     scope: system
     repo:
@@ -13,10 +19,8 @@ configurations:
 
     install: # system flatpaks, all users will have and cannot remove
       - com.dropbox.Client
-      - com.github.neithern.g4music
       - com.github.tchx84.Flatseal
       - io.github.peazip.PeaZip
-      - org.gimp.GIMP
       - org.gnome.Calculator
       - org.gnome.Calendar
       - org.gnome.clocks
@@ -29,7 +33,7 @@ configurations:
       - org.libreoffice.LibreOffice
       - org.videolan.VLC
 
-      # Gerenciador de extensões (provedor não é o GNOME)
+      # Gerenciador de extensões (não é um produto GNOME)
       - com.mattjakeman.ExtensionManager
 
       # Gerenciador de pacotes
