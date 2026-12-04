@@ -59,6 +59,9 @@ modules:
         ### Configurações de login #####################################################
         authselect select local with-faillock without-nullok with-silent-lastlog --force
 
+  # Regenerate initramfs to customize plymouth theming
+  - type: initramfs
+
   - type: os-release
     properties:
       NAME: "uBlue caOS"
