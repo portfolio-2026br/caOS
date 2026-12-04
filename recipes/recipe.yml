@@ -7,17 +7,14 @@ description: Sistema Operacional pessoal baseado em bootc caOS.
 base-image: ghcr.io/ublue-os/silverblue-main
 image-version: 45
 
-# Instalar os pacotes extras antes de realizar a limpeza de pacotes em common-dnf
 modules:
-  - from-file: common-clean.yml
+  # Limpeza inicial e instalação dos fontes
+  - from-file: sh-install_yaru.yml
   - from-file: common-fonts.yml
+  - from-file: sh-clean_initial.yml
+  - from-file: sh-install_msfonts.yml
 
-  - type: script
-    snippets:
-      - |
-        dnf -y install cabextract xorg-x11-font-utils
-        rpm -i --nodigest --nofiledigest --nosignature https://downloads.sourceforge.net/project/mscorefonts2/rpms/msttcore-fonts-installer-2.6-1.noarch.rpm
-
+  # Configuração do ambiente
   - type: rpm-ostree
     repos:
       - vscode.repo
@@ -33,7 +30,6 @@ modules:
 
   - from-file: common-littlesnitch.yml
   - from-file: common-dnf.yml
-  - from-file: common-yaru.yml
   - from-file: common-flatpaks.yml
   - from-file: common-systemd.yml
 
@@ -63,28 +59,6 @@ modules:
         ### Configurações de login #####################################################
         authselect select local with-faillock without-nullok with-silent-lastlog --force
 
-  - type: script
-    snippets:
-      - |
-        # Arquivos de configuração indesejados
-        rm /etc/yum.repos.d/negativo17-fedora-multimedia.repo
-        rm /etc/yum.repos.d/_copr_rok-cdemu.repo
-        rm /etc/yum.repos.d/_copr_ublue-os-akmods.repo
-
-        rm /etc/xdg/autostart/at-spi-dbus-bus.desktop
-        rm /etc/xdg/autostart/geoclue-demo-agent.desktop
-        rm /etc/xdg/autostart/ibus-mozc-launch-xwayland.desktop
-
-  - type: script
-    snippets:
-      - |
-        # Hide Desktop Files. Hidden removes mime associations
-        for file in htop; do
-            if [[ -f "/usr/share/applications/$file.desktop" ]]; then
-                sed -i 's@\[Desktop Entry\]@\[Desktop Entry\]\nHidden=true@g' /usr/share/applications/"$file".desktop
-            fi
-        done
-
   - type: os-release
     properties:
       NAME: "uBlue caOS"
@@ -92,11 +66,9 @@ modules:
       HOME_URL: "https://github.com/portfolio-2026br/caOS"
       CODE_NAME: caOS
 
-  - type: script
-    snippets:
-      - |
-        VERSAO=$(cat /usr/lib/os-release | grep "OSTREE_VERSION=" | cut -d= -f2- | tr -d "\"'")
-        sed -i "s|^PRETTY_NAME=.*|PRETTY_NAME=\"uBlue caOS (Silverblue: ${VERSAO})\"|" /usr/lib/os-release
+  - from-file: sh-clean_final.yml
+  - from-file: sh-hide_desktop_files.yml
+  - from-file: sh-set_pretty_name.yml
 
   # Proper policy & signing files for signed images
   - type: signing

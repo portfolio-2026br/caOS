@@ -1,0 +1,9 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+
+type: script
+snippets:
+  - |
+    set -euo pipefail
+    VERSAO="$(cat /usr/lib/os-release | grep "OSTREE_VERSION=" | cut -d= -f2- | tr -d "\"'")"
+    sed -i "s|^PRETTY_NAME=.*|PRETTY_NAME=\"uBlue caOS (Silverblue: ${VERSAO})\"|" /usr/lib/os-release

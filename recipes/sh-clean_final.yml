@@ -1,0 +1,16 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+
+type: script
+snippets:
+  - |
+    set -euo pipefail
+
+    # Arquivos de configuração indesejados
+    rm /etc/yum.repos.d/negativo17-fedora-multimedia.repo
+    rm /etc/yum.repos.d/_copr_rok-cdemu.repo
+    rm /etc/yum.repos.d/_copr_ublue-os-akmods.repo
+
+    rm /etc/xdg/autostart/at-spi-dbus-bus.desktop
+    rm /etc/xdg/autostart/geoclue-demo-agent.desktop
+    rm /etc/xdg/autostart/ibus-mozc-launch-xwayland.desktop

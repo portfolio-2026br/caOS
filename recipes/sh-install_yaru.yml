@@ -1,0 +1,29 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+
+type: script
+snippets:
+  - |
+    set -euo pipefail
+
+    # Evitar usar pacotes para instalar coisas simples que acabam "sujando" o OS e estão desatualizados
+    # **RUN MANUAL-DEPENDABOT**
+    wget https://github.com/ubuntu/yaru/archive/refs/tags/27.04.0.zip -O /tmp/icones.zip
+    unzip -q /tmp/icones.zip -d "/tmp"
+    cd /tmp/yaru-27.04.0
+
+    # # Dependências que permitem dar build no tema
+    dnf -y install meson sassc pkg-config cmake glib2-devel
+
+    # Build
+    meson builddir
+    meson compile -C builddir
+    meson install -C builddir --destdir=myWork
+
+    # Instalar APENAS ícones e sons
+    cp -R builddir/myWork/usr/share/icons/Yaru  /usr/share/icons
+    cp -R builddir/myWork/usr/share/sounds/Yaru /usr/share/sounds
+
+
+    # Limpar o sistema
+    dnf -y remove meson sassc pkg-config cmake glib2-devel

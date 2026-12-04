@@ -8,8 +8,6 @@ install:
     # Pacotes que eu selecionei
     - htop
     - just
-    # Eu testei a instalação do Yaru, mas no final conclui que preciso apenas dos ícones
-    - yaru-icon-theme
 
 remove:
   packages:
@@ -70,7 +68,7 @@ remove:
     - nvtop
     - orca
     - podman-docker
-    # - samba-client            # Não pode, por alguma razão estranha, ser removido
+    # - samba-client           # Não pode, por alguma razão estranha, ser removido
     - ublue-os-update-services # Atualização automática ostree e flatpak. Por segurança, remover.
     - yelp
 

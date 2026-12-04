@@ -4,8 +4,11 @@
 type: script
 snippets:
   - |
-    # Não é possível remover o pacote fedora-logos.
-    # Remover arquivos individualmente
+    set -euo pipefail
+
+    # Não é possível remover o pacote fedora-logos
+    # Remover o pacote gerou impacto muito grande em pacotes dependentes
+    # Remover arquivos individualmente (mais seguro)
     rm -rf /usr/share/backgrounds/fedora-workstation
     rm -rf /usr/share/backgrounds/gnome
 
@@ -21,7 +24,9 @@ snippets:
     rm /usr/share/pixmaps/poweredby.png
     rm /usr/share/pixmaps/sane.png
 
-    # Muita coisa sem uso que não está ligado a nenhum pacote
+    # Não é possível remover os pacotes google-noto*
+    # Remover os pacotes gerou impacto muito grande em pacotes dependentes
+    # Remover arquivos individualmente (mais seguro)
     rm  -rf /usr/share/fonts/google-noto
     rm  -rf /usr/share/fonts/google-noto-color-emoji-fonts
     rm  -rf /usr/share/fonts/google-noto-emoji-fonts
