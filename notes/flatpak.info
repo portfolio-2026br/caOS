@@ -43,7 +43,7 @@ flatpak override --user \
 flatpak override --user \
     --unshare=ipc \
     --nosocket=fallback-x11 \
-    com.github.neithern.g4music
+    app.rufin.rufin
 
 flatpak override --user \
     --unshare=ipc \
@@ -53,7 +53,6 @@ flatpak override --user \
 
 flatpak override --user \
     --unshare=ipc \
-    --unshare=network \
     --nosocket=fallback-x11 \
     org.gnome.Calendar
 
@@ -139,27 +138,11 @@ flatpak override --user \
     --filesystem=xdg-download \
     org.videolan.VLC
 
+flatpak override --user \
+    --nosocket=fallback-x11 \
+    org.virt_manager.virt-manager
+
 # ── FIM ───────────────────────────────────────────────────────────────────────
-# Um prova de uso que demonstra que NÃO está funcionando do jeito que eu esperava
-flatpak override --user --reset org.gnome.Loupe
-flatpak override --user --reset org.libreoffice.LibreOffice
-
-# Os dois estão como vieram de fábrica:
-$ flatpak override --user --show org.gnome.Loupe
-[nada]
-
-$ flatpak override --user --show org.libreoffice.LibreOffice
-[nada]
-
-# Os manifestos, com relação ao acesso a disco, parecem iguais. Contudo:
-# - Os dois acessam arquivos no host, mas um deles finge que não! Como é possivel?
-
-$ flatpak run --command=ls org.libreoffice.LibreOffice
-bin  Documentos  Downloads  Dropbox  Imagens  Músicas  Portfolio  ProgramasRFB	pt
-
-$ flatpak run --command=ls org.gnome.Loupe
-[nada]
-
 # Resetar todos os apps instalados
 for i in $(flatpak list --app --columns=application); do
     echo "Iteration $i"

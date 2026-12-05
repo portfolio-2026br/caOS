@@ -22,13 +22,13 @@ Em desenvolvimento e testes.
 
 ## Outras Alterações
 
-Aplicar restrições na visualização de arquivos PDF:
+Aplicar restrições na visualização de documentos:
 
-- não gerar imagens `thumbnail` de PDFs.
+- não gerar imagens `thumbnail` de PDFs, e de alguns outros arquivos "perigosos".
 
 Fazer `hardening` nas permissões de acesso nos flatpaks:
 
-- manter acesso apenas de leitura e/ou acesso restrito à pasta Downloads.
+- restringir acesso ao disco e a serviços com perda mínima de funcionalidade.
 
 ## Tarefas Pós Instalação
 

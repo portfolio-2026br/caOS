@@ -132,6 +132,10 @@ cosign verify --key cosign.pub ghcr.io/portfolio-2026br/caos
 - Muitos pacotes são instalados DESNECESSARIAMENTE, e dado os pacotes dependentes[^2], não podem ser removidos:
   - As distribuições tem agido de forma irresponsável e incluído tudo nas releases;
   - Talvez este problema seja resolvido na futura versão do Fedora Hummingbird.
+- O driver `ath10k_pci` foi compilado pelo Fedora com suporte habilitado ao `debugfs` (o que é opcional). Eu desabilitei
+  o `debugfs` no kernel, desde então o WiFi parou de funcionar:
+  - Ou o driver PRECISA ser compilado com `debugfs` (então, NÃO é opcional);
+  - Ou o Fedora NÃO deveria incluir na versão final sofware demo compilado com flags de teste.
 
 [^1]:
     Este comando não funciona se pacotes `layered` existirem. Pacotes `layered` são RPMs adicionados à imagem base do
