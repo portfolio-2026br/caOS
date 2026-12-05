@@ -18,7 +18,7 @@ snippets:
     # Build
     meson builddir
     meson compile -C builddir
-    meson install -C builddir --destdir=myWork
+    meson install --quiet -C builddir --destdir=myWork
 
     # Instalar APENAS ícones e sons
     cp -R builddir/myWork/usr/share/icons/Yaru  /usr/share/icons

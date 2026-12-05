@@ -23,9 +23,6 @@ remove:
     - papers-thumbnailer
     - totem-video-thumbnailer
 
-    # Fontes
-    # - google-noto-*, se fizer isto, dnf desinstala 400 pacotes
-
     # Remove uncommon or obsolete NetworkManager plugins
     - NetworkManager-fortisslvpn
     - NetworkManager-iodine

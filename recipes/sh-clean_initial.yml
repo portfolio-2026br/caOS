@@ -17,18 +17,15 @@ snippets:
     rm /usr/share/pixmaps/fedora-logo.png
     rm /usr/share/pixmaps/fedora_logo_med.png
     rm /usr/share/pixmaps/fedora-logo-small.png
-    # rm /usr/share/pixmaps/fedora-logo-sprite.png
     rm /usr/share/pixmaps/fedora_whitelogo.svg
     rm /usr/share/pixmaps/htop.png
     rm /usr/share/pixmaps/kasumi.png
     rm /usr/share/pixmaps/poweredby.png
     rm /usr/share/pixmaps/sane.png
 
-    # Não é possível remover os pacotes google-noto*
-    # Remover os pacotes gerou impacto muito grande em pacotes dependentes
-    # Remover arquivos individualmente (mais seguro)
+    # Quem decidiu que duas dúzias de fontes são obrigatórios para todos usuários?
+    # Por que eu não posso selecionar os fontes de meu interesse? É proibido deixar fontes de fora?
     rm  -rf /usr/share/fonts/google-noto
-    rm  -rf /usr/share/fonts/google-noto-color-emoji-fonts
     rm  -rf /usr/share/fonts/google-noto-emoji-fonts
     rm  -rf /usr/share/fonts/google-noto-sans-cjk-fonts
     rm  -rf /usr/share/fonts/google-noto-sans-cjk-vf-fonts

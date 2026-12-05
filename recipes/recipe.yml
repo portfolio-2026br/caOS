@@ -10,6 +10,8 @@ image-version: 45
 modules:
   # Limpeza inicial e instalação dos fontes
   - from-file: sh-install_yaru.yml
+  - from-file: remove-google_noto.yml
+  - from-file: remove-metodo_entrada.yml
   - from-file: common-fonts.yml
   - from-file: sh-clean_initial.yml
   - from-file: sh-install_msfonts.yml
@@ -67,7 +69,7 @@ modules:
       NAME: "uBlue caOS"
       PRETTY_NAME: "uBlue caOS (Silverblue)"
       HOME_URL: "https://github.com/portfolio-2026br/caOS"
-      CODE_NAME: caOS
+      CODE_NAME: "caOS"
 
   - from-file: sh-clean_final.yml
   - from-file: sh-hide_desktop_files.yml

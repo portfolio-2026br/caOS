@@ -129,7 +129,13 @@ cosign verify --key cosign.pub ghcr.io/portfolio-2026br/caos
 - Com o uso de contêiner OCI inicializável e somente leitura como mecanismo de instalação do sistema operacional:
   - as atualizações custumam ser maiores que ao usar a estratégia de atualização pontual de pacotes;
   - **PERDE-SE** as notas sobre o quê está sendo atualizado e o porquê.
+- Muitos pacotes são instalados DESNECESSARIAMENTE, e dado os pacotes dependentes[^2], não podem ser removidos:
+  - As distribuições tem agido de forma irresponsável e incluído tudo nas releases;
+  - Talvez este problema seja resolvido na futura versão do Fedora Hummingbird.
 
 [^1]:
     Este comando não funciona se pacotes `layered` existirem. Pacotes `layered` são RPMs adicionados à imagem base do
     sistema com rpm-ostree, em vez de fazerem parte da imagem original.
+
+[^2]:
+    Veja exemplos nos arquivos `remove-google_noto.yml` e `remove-metodo_entrada.yml`.

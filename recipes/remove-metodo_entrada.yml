@@ -1,0 +1,16 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+
+type: dnf
+
+remove:
+  packages:
+    # Alguns não podem ser removidos:
+    #   - removê-los resulta em pacotes dependentes removidos
+    #   - e falha
+
+    - ibus-chewing
+    - ibus-hangul
+    - ibus-libpinyin
+    - anthy
+    # - mozc
