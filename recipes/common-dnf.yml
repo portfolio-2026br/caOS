@@ -66,6 +66,7 @@ remove:
     - nvtop
     - orca
     - podman-docker
+    - qt6-qtbase
     # - samba-client           # Não pode, por alguma razão estranha, ser removido
     - ublue-os-update-services # Atualização automática ostree e flatpak. Por segurança, remover.
     - yelp
