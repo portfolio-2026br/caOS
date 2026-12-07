@@ -24,11 +24,5 @@ snippets:
     rm /usr/share/pixmaps/sane.png
 
     # Quem decidiu que duas dúzias de fontes são obrigatórios para todos usuários?
-    # Por que eu não posso selecionar os fontes de meu interesse? É proibido deixar fontes de fora?
-    rm  -rf /usr/share/fonts/google-noto
-    rm  -rf /usr/share/fonts/google-noto-emoji-fonts
-    rm  -rf /usr/share/fonts/google-noto-sans-cjk-fonts
-    rm  -rf /usr/share/fonts/google-noto-sans-cjk-vf-fonts
-    rm  -rf /usr/share/fonts/google-noto-sans-mono-cjk-vf-fonts
-    rm  -rf /usr/share/fonts/google-noto-serif-cjk-vf-fonts
-    rm  -rf /usr/share/fonts/google-noto-vf
+    # Ainda sustento que as distribuições estão agindo sem pensar e transformando as distros em um depósito de tudo.
+    # Sem planejamento e sem oferecer uma distro com apenas o essencial (portanto, com uma superfície de ataque mínima).
