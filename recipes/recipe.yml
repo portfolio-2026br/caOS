@@ -42,6 +42,9 @@ modules:
       - 307 # Dash-to-Dock
         # https://extensions.gnome.org/extension/307/dash-to-dock/
         # You can also specify PK ID number from the extension URL
+      - 1010 # Linux Updates Indicator
+        # https://extensions.gnome.org/extension/1010/archlinux-updates-indicator/
+        # Eu preferia algo mais agnóstico ou orientado ao Universal Blue
 
   # Ambiente pronto, software instalado. Ajustar o OS
   - type: files
