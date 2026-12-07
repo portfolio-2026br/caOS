@@ -28,7 +28,8 @@ Aplicar restrições na visualização de documentos:
 
 Fazer `hardening` nas permissões de acesso nos flatpaks:
 
-- restringir acesso ao disco e a serviços com perda mínima de funcionalidade.
+- restringir acesso ao disco e a serviços com perda mínima de funcionalidade;
+- desta forma, se um flatpak for comprometido, o acesso ao host está limitado.
 
 ## Tarefas Pós Instalação
 
