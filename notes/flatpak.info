@@ -106,6 +106,11 @@ flatpak override --user \
 
 flatpak override --user \
     --unshare=ipc \
+    --nosocket=fallback-x11 \
+    org.gnome.Showtime
+
+flatpak override --user \
+    --unshare=ipc \
     --unshare=network \
     --nosocket=fallback-x11 \
     --nodevice=all \
@@ -130,14 +135,6 @@ flatpak override --user \
     --filesystem=xdg-download \
     io.github.peazip.PeaZip
 
-# Precisa IPC e X11
-flatpak override --user \
-    --unshare=network \
-    --nodevice=all \
-    --nofilesystem=host \
-    --filesystem=xdg-download \
-    org.videolan.VLC
-
 flatpak override --user \
     --nosocket=fallback-x11 \
     org.virt_manager.virt-manager
@@ -148,3 +145,12 @@ for i in $(flatpak list --app --columns=application); do
     echo "Iteration $i"
     flatpak override --user --reset "$i"
 done
+
+# ── Substituído ───────────────────────────────────────────────────────────────
+# Precisa IPC e X11 e usa mais CPU que as alternativas testadas
+flatpak override --user \
+    --unshare=network \
+    --nodevice=all \
+    --nofilesystem=host \
+    --filesystem=xdg-download \
+    org.videolan.VLC

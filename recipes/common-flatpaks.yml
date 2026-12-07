@@ -16,7 +16,6 @@ configurations:
       - io.missioncenter.MissionCenter
       - org.gimp.GIMP
       - org.libreoffice.LibreOffice
-      - org.videolan.VLC
 
   - notify: true
     scope: system
@@ -33,6 +32,7 @@ configurations:
       - org.gnome.Loupe
       - org.gnome.NautilusPreviewer
       - org.gnome.Papers
+      - org.gnome.Showtime
       - org.gnome.Snapshot
       - org.gnome.TextEditor
       - org.gnome.World.PikaBackup
