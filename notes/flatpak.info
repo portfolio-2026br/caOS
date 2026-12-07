@@ -1,14 +1,7 @@
-# As permissões de acesso a diretórios NÃO ESTÃO FUNCIONANDO muito bem:
-# - pelo contrário.
-# Ajuda com comandos para visualizar permissões
-#   flatpak permission-show org.gnome.TextEditor
-
 # AÇÕES
 # - remover fallback X11 de todos os flatpaks em que X11 não for obrigatório;
 # - remover networking se não for essencial
-# - limitar o acesso a disco (o do Dropbox, por exemplo, parece muito adequado)
-#   - controle de acesso no Dropbox ficou bom (testei acessar pasta .ssh e falhou)
-
+# - limitar o acesso a disco:
 # O org.gnome.TextEditor parece ser a melhor estratégia para bloquear acesso ao FS
 # - listar arquivos de dentro do app NÃO funciona, mas salvar arquivos FUNCIONA.
 # - navegador de arquivos na GUI FUNCIONA.
@@ -95,7 +88,7 @@ flatpak override --user \
     --nosocket=fallback-x11 \
     org.gnome.Papers
 
-# ===> Será que precisa mesmo de IPC ou pulseaudio?
+# Está funcionando, ou seja, NÃO precisa IPC ou pulseaudio
 flatpak override --user \
     --unshare=ipc \
     --unshare=network \
@@ -135,12 +128,25 @@ flatpak override --user \
     --filesystem=xdg-download \
     io.github.peazip.PeaZip
 
+# ── Prudência, não quero causar impacto ───────────────────────────────────────
 flatpak override --user \
     --nosocket=fallback-x11 \
     org.virt_manager.virt-manager
 
+flatpak override --user \
+    --nosocket=fallback-x11 \
+    org.gnome.World.PikaBackup
+
+flatpak override --user \
+    --nosocket=fallback-x11 \
+    org.gnome.Firmware
+
+flatpak override --user \
+    --nosocket=fallback-x11 \
+    io.missioncenter.MissionCenter
+
 # ── FIM ───────────────────────────────────────────────────────────────────────
-# Resetar todos os apps instalados
+# Resetar (para o modo de fábrica) a configuração de todos os apps instalados
 for i in $(flatpak list --app --columns=application); do
     echo "Iteration $i"
     flatpak override --user --reset "$i"
