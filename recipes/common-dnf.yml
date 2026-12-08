@@ -8,6 +8,9 @@ install:
     # Pacotes que eu selecionei
     - htop
     - just
+    # Dependências usadas pelo Mission Center
+    - lm_sensors
+    - nethogs
 
 remove:
   packages:
