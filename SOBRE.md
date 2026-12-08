@@ -1,23 +1,66 @@
 # Sobre o caOS
 
-O `caOS` é uma imagem de contêiner OCI inicializável criada no GitHub a partir do Fedora Silverblue, disponível em
-`ghcr.io` e implantada com o `rpm-ostree`.
+O `caOS` é uma imagem de contêiner OCI inicializável. O build ocorre no GitHub tendo como base o Fedora Silverblue, a
+imagem fica disponível em [ghcr.io](https://github.com/portfolio-2026br/caOS/pkgs/container/caos) e é implantada com o
+[bootc](https://bootc.dev/).
 
-Usar imagens OCI oferece versatilidade ao nos permitir configurar o sistema de acordo com necessidades específicas,
+Usar imagens OCI oferece versatilidade ao permitir configurar o sistema de acordo com necessidades específicas,
 mantendo, ao mesmo tempo, um ambiente estável. Ao usar _hardening_ e configurações _default_ auditadas é possível criar
 um sistema mais limpo, seguro e personalizado.
 
+<div id="header" align="center">
+</div>
+
+## Índice
+
+1. [Casos de Uso](#casos-de-uso)
+2. [Pontos a Melhorar](#pontos-a-melhorar)
+3. [Atualização do OS](#atualização-do-os)
+4. [Verificação da Assinatura](#verificação-da-assinatura)
+5. [Próximos Passos](#próximos-passos)
+
 ## Casos de Uso
 
-Além do uso em computadores pessoais por usuários preocupados com a segurança e a privacidade, é possível criar novas
+Computadores pessoais de usuários preocupados com a segurança e a privacidade. Além disto, é possível criar novas
 distribuções para:
 
-- utilizar em laboratórios de informática de instituições de ensino;
-- criar versões para utilização específica, tais como: centrais de atendimento, sistemas de ponto de venda, atendentes
-  em clínicas de saúde e postos de saúde (SUS);
-  - locais onde a personalização, a segurança, a resistência, a baixa manutenção e a durabilidade são essenciais.
+- utilização específica, tais como:
+  - laboratórios de informática de instituições de ensino;
+  - centrais de atendimento, sistemas de ponto de venda, atendentes em clínicas de saúde;
+  - estações de trabalho em instituições públicas como secretaria escolar e postos de saúde do SUS;
+
+Locais onde a personalização, a segurança, a resistência, a baixa manutenção e a durabilidade são essenciais.
+
+<p align="right">(<a href="#header">voltar ao topo</a>)</p>
+
+## Pontos a Melhorar
+
+> [!IMPORTANT]
+>
+> - Diminuir o tamanho das atualizações;
+> - Oferecer algo como `notas da release` nas atualizações;
+> - Obter uma imagem base limpa para criar a distro.
+
+Desenvolvimento:
+
+- Com o uso de contêiner OCI inicializável como mecanismo de instalação do sistema operacional:
+  - as atualizações custumam ser maiores que ao usar a estratégia de atualização pontual de pacotes;
+  - **PERDE-SE** as notas sobre o quê está sendo atualizado e o porquê.
+- Muitos pacotes são instalados DESNECESSARIAMENTE, e dado os pacotes dependentes[^2], não podem ser removidos:
+  - As distribuições tem agido de forma irresponsável e incluído tudo nas releases;
+  - As distribuições mais parecem a garagem de um acumulador: traz, põe e esquece;
+  - Talvez este problema seja resolvido na futura versão do Fedora Hummingbird.
+- O driver `ath10k_pci` foi compilado pelo Fedora com suporte habilitado ao `debugfs` (o que é opcional). Eu desabilitei
+  o `debugfs` no kernel, desde então o WiFi parou de funcionar:
+  - Ou o driver PRECISA ser compilado com `debugfs` (então, NÃO é opcional);
+  - Ou o Fedora NÃO deveria incluir na versão final sofware demo compilado com flags de teste.
+
+<p align="right">(<a href="#header">voltar ao topo</a>)</p>
 
 ## Atualização do OS
+
+O modelo baseado em imagens garante que as atualizações sejam atômicas, reversíveis e verificáveis. Cada atualização
+baixa uma imagem de contêiner completa, em vez de aplicar atualizações individuais de pacotes.
 
 Por segurança, eu desabilitei as atualizações automáticas. Para atualizar o OS, execute:
 
@@ -26,6 +69,8 @@ Por segurança, eu desabilitei as atualizações automáticas. Para atualizar o 
 Para verificar se existem atualizações disponíveis, execute:
 
 - `sudo bootc upgrade --check`.[^1]
+
+<p align="right">(<a href="#header">voltar ao topo</a>)</p>
 
 ## Verificação da Assinatura
 
@@ -36,30 +81,14 @@ repositório e executando o seguinte comando:
 cosign verify --key cosign.pub ghcr.io/portfolio-2026br/caos
 ```
 
+<p align="right">(<a href="#header">voltar ao topo</a>)</p>
+
 ## Próximos Passos
 
 - Copiar hardening da distro `secureblue`;
 
 No futuro seria interessante basear a distro no
 [Fedora Hummingbird](https://fedoramagazine.org/fedora-hummingbird-linux-taking-the-hummingbird-model-to-the-full-os/).
-
-## Pontos a Melhorar
-
-> [!IMPORTANT]
->
-> Diminuir o tamanho das atualizações;\
-> As distros mais parecem a garagem de um acumulador; obter uma imagem base limpa é essencial.
-
-- Com o uso de contêiner OCI inicializável e somente leitura como mecanismo de instalação do sistema operacional:
-  - as atualizações custumam ser maiores que ao usar a estratégia de atualização pontual de pacotes;
-  - **PERDE-SE** as notas sobre o quê está sendo atualizado e o porquê.
-- Muitos pacotes são instalados DESNECESSARIAMENTE, e dado os pacotes dependentes[^2], não podem ser removidos:
-  - As distribuições tem agido de forma irresponsável e incluído tudo nas releases;
-  - Talvez este problema seja resolvido na futura versão do Fedora Hummingbird.
-- O driver `ath10k_pci` foi compilado pelo Fedora com suporte habilitado ao `debugfs` (o que é opcional). Eu desabilitei
-  o `debugfs` no kernel, desde então o WiFi parou de funcionar:
-  - Ou o driver PRECISA ser compilado com `debugfs` (então, NÃO é opcional);
-  - Ou o Fedora NÃO deveria incluir na versão final sofware demo compilado com flags de teste.
 
 [^1]:
     Este comando não funciona se pacotes `layered` existirem. Pacotes `layered` são RPMs adicionados à imagem base do
