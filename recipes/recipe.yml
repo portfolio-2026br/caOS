@@ -13,7 +13,7 @@ modules:
   - from-file: remove-google_noto.yml
   - from-file: remove-metodo_entrada.yml
   - from-file: common-fonts.yml
-  - from-file: sh-clean_initial.yml
+  - from-file: sh-initial_clean.yml
   - from-file: sh-install_msfonts.yml
 
   # Configuração do ambiente
@@ -52,18 +52,6 @@ modules:
       - source: system
         destination: / # copies 'files/system/*'' into image's root folder '/'
 
-  - type: script
-    snippets:
-      - |
-        ### Substitui referência HTTP -> HTTPS #########################################
-        sed -i 's/http:/https:/g' /usr/lib/NetworkManager/conf.d/20-connectivity-fedora.conf
-
-  - type: script
-    snippets:
-      - |
-        ### Configurações de login #####################################################
-        authselect select local with-faillock without-nullok with-silent-lastlog --force
-
   # Regenerate initramfs to customize plymouth theming
   - type: initramfs
 
@@ -74,9 +62,9 @@ modules:
       HOME_URL: "https://github.com/portfolio-2026br/caOS"
       CODE_NAME: "caOS"
 
-  - from-file: sh-clean_final.yml
   - from-file: sh-hide_desktop_files.yml
-  - from-file: sh-set_pretty_name.yml
+  - from-file: sh-final_clean.yml
+  - from-file: sh-final_setup.yml
 
   # Proper policy & signing files for signed images
   - type: signing

@@ -1,0 +1,35 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+
+type: script
+snippets:
+  - |
+    set -euo pipefail
+
+    ### Ajustar o nome da distribuição #########################################
+    VERSAO="$(cat /usr/lib/os-release | grep "OSTREE_VERSION=" | cut -d= -f2- | tr -d "\"'")"
+    sed -i "s|^PRETTY_NAME=.*|PRETTY_NAME=\"uBlue caOS (Silverblue: ${VERSAO})\"|" /usr/lib/os-release
+
+    sed -i -e '$a\' /usr/lib/os-release
+
+    ### Substitui referência HTTP -> HTTPS #####################################
+    sed -i 's/http:/https:/g' /usr/lib/NetworkManager/conf.d/20-connectivity-fedora.conf
+
+    ### Configurações de login #################################################
+    authselect select local with-faillock without-nullok with-silent-lastlog --force
+
+    ### Ajustar a extensão que notifica sobre atualizações #####################
+    FILE="/usr/share/gnome-shell/extensions/arch-update@RaphaelRochet/extension.js"
+    RPM_OSTREE="/usr/bin/rpm-ostree update"
+
+    # Atualizar também os flatpaks instalados e geridos pelo usuário
+    UPD_STRING=" ptyxis -x \\\" bash -c 'sudo /usr/bin/bootc update; /usr/bin/flatpak update; echo Done - Press enter to exit; read' \\\" "
+
+    sed -i "s|^let UPDATE_CMD         =.*|let UPDATE_CMD       =\"${UPD_STRING//\\/\\\\}\"; |"  "$FILE"
+    sed -i "s|^let CHECK_CMD          =.*|let CHECK_CMD        =\"$RPM_OSTREE --check \"; |"    "$FILE"
+    sed -i "s|^let PACMAN_DIR         =.*|let PACMAN_DIR       =\"\"; |"  "$FILE"
+    sed -i "s|^let PACKAGE_INFO_CMD   =.*|let PACKAGE_INFO_CMD =\"\"; |"  "$FILE"
+
+    sed -i "s|^let CHECK_INTERVAL     =.*|let CHECK_INTERVAL = 60*60*4;  // 4h|"      "$FILE"
+
+    sed -i "s|^const RE_UpdateLine =.*|const RE_UpdateLine = /^AvailableUpdate:$/;|"  "$FILE"
