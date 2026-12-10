@@ -22,6 +22,11 @@ Em desenvolvimento e testes.
 
 ## Outras Alterações
 
+Para corrigir falhas e mitigar riscos, o caOS:
+
+- notifica sobre atualizações e correções de segurança em tempo hábil;
+- busca remover todos os programas e serviços desnecessários.
+
 Aplicar restrições na visualização de documentos:
 
 - não gerar imagens `thumbnail` de PDFs, e de alguns outros arquivos "perigosos".

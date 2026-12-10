@@ -57,7 +57,10 @@ As imagens são assinadas digitalmente e a assinatura é reconhecida pelo sistem
 ### Segurança By Design
 
 Um sistema operacional que vem com `brave-origin` e `littesnitch` pré-instalados de fábrica, com DNS seguro via filtro
-de malware e DoT:
+de malware e DoT.
+
+O `littesnitch` é um aplicativo de segurança da Web que filtra solicitações para a Internet e usa a listas de bloqueio
+para impedir que endpoints acessem sites mal-intencionados:
 
 <div id="Seguro" align="center">
 
