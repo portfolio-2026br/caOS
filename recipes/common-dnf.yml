@@ -9,7 +9,6 @@ install:
     - htop
     - just
     # Dependências usadas pelo Mission Center
-    - lm_sensors
     - nethogs
 
 remove:
