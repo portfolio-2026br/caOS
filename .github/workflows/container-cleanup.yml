@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "23 03 * * *" # build at 03:23 UTC every day
 
+permissions: {}
+
 jobs:
   clean:
     runs-on: ubuntu-latest

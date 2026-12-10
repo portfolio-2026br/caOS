@@ -9,6 +9,9 @@ concurrency:
   # only run one build at a time
   group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
   cancel-in-progress: true
+
+permissions: {}
+
 jobs:
   build:
     name: Build Custom Image
@@ -17,6 +20,7 @@ jobs:
       contents: read
       packages: write
       id-token: write
+      security-events: write
     strategy:
       fail-fast: false
       matrix:
@@ -49,20 +53,29 @@ jobs:
             downloads.sourceforge.net:443
             downloads.sourceforge.net:80
             extensions.gnome.org:443
+            fedora-mirror-atl.gigsouth.com:443
             fedora.mirror.constant.com:443
             fedora.mirror.constant.com:80
             fedoraproject-updates-archive.fedoraproject.org:443
             flathub.org:443
             fonts.google.com:443
             fonts.gstatic.com:443
+            get.trivy.dev:443
             ghcr.io:443
             gigenet.dl.sourceforge.net:443
             gigenet.dl.sourceforge.net:80
             github.com:443
+            mirror.cs.princeton.edu:443
+            mirror.cs.siue.edu:443
+            mirror.gcr.io:443
             mirror.math.princeton.edu:443
             mirror.math.princeton.edu:80
+            mirror.servaxnet.com:443
+            mirror.web-ster.com:443
+            mirror.web-ster.com:80
             mirrors.fedoraproject.org:443
             mirrors.mit.edu:443
+            mirrors.rc.rit.edu:443
             negativo17.org:443
             netactuate.dl.sourceforge.net:443
             netactuate.dl.sourceforge.net:80
@@ -71,11 +84,14 @@ jobs:
             packages.redhat.com:443
             phoenixnap.dl.sourceforge.net:443
             phoenixnap.dl.sourceforge.net:80
+            pilotfiber.dl.sourceforge.net:443
+            pilotfiber.dl.sourceforge.net:80
             pkg-containers.githubusercontent.com:443
             psychz.dl.sourceforge.net:443
             psychz.dl.sourceforge.net:80
             pubmirror1.math.uh.edu:443
             pubmirror1.math.uh.edu:80
+            pubmirror2.math.uh.edu:443
             raw.githubusercontent.com:443
             registry-1.docker.io:443
             rekor.sigstore.dev:443
@@ -106,3 +122,19 @@ jobs:
 
           # verify the cosign signature for the Blue-Build cli
           verify_install: true
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: 'ghcr.io/portfolio-2026br/caos:latest'
+          format: 'sarif'
+          output: 'results.sarif'
+          ignore-unfixed: true
+          scanners: "vuln"
+          severity: 'CRITICAL,HIGH'
+          vuln-type: 'os,library'
+
+      - name: Upload Trivy results to Security tab
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          sarif_file: 'results.sarif'
