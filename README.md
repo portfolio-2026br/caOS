@@ -18,6 +18,7 @@ Distribuição Linux de uso pessoal baseada no **Universal Blue**.
    2. [Assinado Digitalmente](#assinado-digitalmente)
    3. [Segurança By Design](#segurança-by-design)
    4. [Extensível e Personalizável](#extensível-e-personalizável)
+   5. [CVEs Ativas](#cves-ativas)
 2. [Para migrar para o caOS](#para-migrar-para-o-caos)
 3. [Hardening](HARDENING.md)
 4. [Mais Informações](SOBRE.md)
@@ -39,6 +40,8 @@ O caOS está sendo usado diariamente em um notebook Acer:
 
 </div>
 
+<p align="right">(<a href="#header">voltar ao topo</a>)</p>
+
 ### Assinado Digitalmente
 
 As imagens são assinadas digitalmente e a assinatura é reconhecida pelo sistema:
@@ -48,6 +51,8 @@ As imagens são assinadas digitalmente e a assinatura é reconhecida pelo sistem
 ![Assinado Digitalmente](images/Sign.png)
 
 </div>
+
+<p align="right">(<a href="#header">voltar ao topo</a>)</p>
 
 ### Segurança By Design
 
@@ -59,6 +64,8 @@ de malware e DoT:
 ![Ambiente Seguro](images/Seguro.png)
 
 </div>
+
+<p align="right">(<a href="#header">voltar ao topo</a>)</p>
 
 ### Extensível e Personalizável
 
@@ -72,6 +79,18 @@ E que pode ser expandido usando flatpaks ou a Toolbox:
 
 _Nota_: o Packet Tracer é um programa proprietário suportado em pouquíssimas distribuições Linux. Aqui está sendo
 executado em Ubuntu 24.04 em uma Toolbox.
+
+<p align="right">(<a href="#header">voltar ao topo</a>)</p>
+
+### CVEs Ativas
+
+A lista de CVEs ativas no Silverblue é enorme e perturbadora. Portanto, há a necessidade e urgência de limpar o caOS:
+
+<div id="CVEs" align="center">
+
+[![CVEs detectadas no Silverblue](images/CVE.png)](https://github.com/portfolio-2026br/caOS/security/code-scanning)
+
+</div>
 
 <p align="right">(<a href="#header">voltar ao topo</a>)</p>
 
