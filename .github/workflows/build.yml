@@ -42,6 +42,7 @@ jobs:
             cdn.extensions.gnome.org:443
             cfhcable.dl.sourceforge.net:443
             cfhcable.dl.sourceforge.net:80
+            check.trivy.dev:443
             codecs.fedoraproject.org:443
             copr-pulp-prod.s3.amazonaws.com:443
             cytranet-dal.dl.sourceforge.net:443
