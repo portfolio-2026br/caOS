@@ -31,5 +31,6 @@ snippets:
     sed -i "s|^let PACKAGE_INFO_CMD   =.*|let PACKAGE_INFO_CMD =\"\"; |"  "$FILE"
 
     sed -i "s|^let CHECK_INTERVAL     =.*|let CHECK_INTERVAL = 60*60*4;  // 4h|"      "$FILE"
+    sed -i "s|^let NOTIFY             =.*|let NOTIFY = true|"                         "$FILE"
 
     sed -i "s|^const RE_UpdateLine =.*|const RE_UpdateLine = /^AvailableUpdate:$/;|"  "$FILE"
