@@ -14,3 +14,5 @@ snippets:
     rm /etc/xdg/autostart/at-spi-dbus-bus.desktop
     rm /etc/xdg/autostart/geoclue-demo-agent.desktop
     rm /etc/xdg/autostart/ibus-mozc-launch-xwayland.desktop
+
+    dnf clean all && rm -rf /var/cache/dnf

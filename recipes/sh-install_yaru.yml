@@ -24,6 +24,5 @@ snippets:
     cp -R builddir/myWork/usr/share/icons/Yaru  /usr/share/icons
     cp -R builddir/myWork/usr/share/sounds/Yaru /usr/share/sounds
 
-
     # Limpar o sistema
     dnf -y remove meson sassc pkg-config cmake glib2-devel
