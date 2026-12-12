@@ -8,6 +8,8 @@ Usar imagens OCI oferece versatilidade ao permitir configurar o sistema de acord
 mantendo, ao mesmo tempo, um ambiente estável. Ao usar _hardening_ e configurações _default_ auditadas é possível criar
 um sistema mais limpo, seguro e personalizado.
 
+Meu objetivo com caOS é reduzir ao máximo a superfície de ataque. Então, aceitar os riscos remanecentes.
+
 <div id="header" align="center">
 </div>
 
@@ -24,7 +26,7 @@ um sistema mais limpo, seguro e personalizado.
 Computadores pessoais de usuários preocupados com a segurança e a privacidade. Além disto, é possível criar novas
 distribuções para:
 
-- utilização específica, tais como:
+- Utilização específica, tais como:
   - laboratórios de informática de instituições de ensino;
   - centrais de atendimento, sistemas de ponto de venda, atendentes em clínicas de saúde;
   - estações de trabalho em instituições públicas como secretaria escolar e postos de saúde do SUS;
@@ -60,7 +62,8 @@ Desenvolvimento:
 ## Atualização do OS
 
 O modelo baseado em imagens garante que as atualizações sejam atômicas, reversíveis e verificáveis. Cada atualização
-baixa uma imagem de contêiner completa, em vez de aplicar atualizações individuais de pacotes.
+baixa uma imagem de contêiner completa, em vez de aplicar atualizações individuais de pacotes. As atualizações são
+aplicadas em um esquema A/B, o que permite uma reversão fácil em caso de problemas.
 
 Por segurança, eu desabilitei as atualizações automáticas. Para atualizar o OS, execute:
 
@@ -85,6 +88,10 @@ cosign verify --key cosign.pub ghcr.io/portfolio-2026br/caos
 
 ## Próximos Passos
 
+- Basear a distro no `dakota`;
+  - moderno, reconhece e funciona com meu TPM[^3];
+  - tem coisa demais instalada (snap, nvidia, cups, ...), preciso de um método para limpar;
+  - no mínimo, eu preciso mudar meu FDE para usar o TPM. Ou seja, no curto prazo vou formatar usando `dakota`;
 - Copiar hardening da distro `secureblue`;
 
 No futuro seria interessante basear a distro no
@@ -96,3 +103,6 @@ No futuro seria interessante basear a distro no
 
 [^2]:
     Veja exemplos nos arquivos `remove-google_noto.yml` e `remove-metodo_entrada.yml`.
+
+[^3]:
+    Tanto o instalador do Ubuntu quanto o do Fedora não reconheceram minha configuração TPM.
