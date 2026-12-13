@@ -4,34 +4,66 @@
 name: caOS
 description: Sistema Operacional pessoal baseado em bootc caOS.
 
-base-image: ghcr.io/ublue-os/silverblue-main
-image-version: 45
+base-image: ghcr.io/projectbluefin/dakota
+image-version: stable
+
+stages:
+  - name: prepare
+    from: docker.io/library/fedora:45
+    modules:
+      - type: script
+        scripts:
+          - install_yaru.sh
+          - install_brave.sh
+          - install_littlesnitch.sh
+          - install_msfonts.sh
+          - install_vscode.sh
 
 modules:
-  # Limpeza inicial e instalação dos fontes
-  - from-file: sh-install_yaru.yml
-  - from-file: remove-google_noto.yml
-  - from-file: remove-metodo_entrada.yml
-  - from-file: common-fonts.yml
+  # Copy files built above #####################################################
+  - type: copy
+    from: prepare
+    src: /tmp/yaru-stable/builddir/myWork/usr/share/icons/Yaru
+    dest: /usr/share/icons/Yaru
+
+  - type: copy
+    from: prepare
+    src: /tmp/yaru-stable/builddir/myWork/usr/share/sounds/Yaru
+    dest: /usr/share/sounds/Yaru
+
+  - type: copy
+    from: prepare
+    src: /tmp/brave
+    dest: /
+
+  - type: copy
+    from: prepare
+    src: /tmp/brave/opt
+    dest: /usr/lib/opt
+
+  - type: copy
+    from: prepare
+    src: /tmp/msfonts/TTF
+    dest: /usr/share/fonts/msfonts
+
+  - type: copy
+    from: prepare
+    src: /tmp/littlesnitch
+    dest: /
+
+  - type: copy
+    from: prepare
+    src: /tmp/littlesnitch/usr/lib/systemd/system/littlesnitch.service
+    dest: /etc/systemd/system
+
+  - type: copy
+    from: prepare
+    src: /tmp/vscode
+    dest: /
+
+  # Limpeza inicial, flatpaks e systemd ########################################
   - from-file: sh-initial_clean.yml
-  - from-file: sh-install_msfonts.yml
-
-  # Configuração do ambiente
-  - type: rpm-ostree
-    repos:
-      - vscode.repo
-      - https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
-    keys:
-      - https://brave-browser-rpm-release.s3.brave.com/brave-core.asc
-      - https://packages.microsoft.com/keys/microsoft.asc
-    optfix:
-      - brave.com
-    install:
-      - brave-origin
-      - code
-
-  - from-file: common-littlesnitch.yml
-  - from-file: common-dnf.yml
+  - from-file: common-fonts.yml
   - from-file: common-flatpaks.yml
   - from-file: common-systemd.yml
 
@@ -42,9 +74,6 @@ modules:
       - 307 # Dash-to-Dock
         # https://extensions.gnome.org/extension/307/dash-to-dock/
         # You can also specify PK ID number from the extension URL
-      - 1010 # Linux Updates Indicator
-        # https://extensions.gnome.org/extension/1010/archlinux-updates-indicator/
-        # Eu preferia algo mais agnóstico ou orientado ao Universal Blue
 
   # Ambiente pronto, software instalado. Ajustar o OS
   - type: files
@@ -53,16 +82,16 @@ modules:
         destination: / # copies 'files/system/*'' into image's root folder '/'
 
   # Regenerate initramfs to customize plymouth theming
-  - type: initramfs
+  # - type: initramfs
 
+  # Finalização ################################################################
   - type: os-release
     properties:
       NAME: "uBlue caOS"
-      PRETTY_NAME: "uBlue caOS (Silverblue)"
+      PRETTY_NAME: "uBlue caOS (Bluefin)"
       HOME_URL: "https://github.com/portfolio-2026br/caOS"
       CODE_NAME: "caOS"
 
-  - from-file: sh-hide_desktop_files.yml
   - from-file: sh-final_clean.yml
   - from-file: sh-final_setup.yml
 

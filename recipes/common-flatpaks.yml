@@ -10,11 +10,7 @@ configurations:
     install:
       # Usuário é livre para usar ou trocar
       - app.rufin.rufin
-      - com.dropbox.Client
-      - com.mattjakeman.ExtensionManager
       - io.github.peazip.PeaZip
-      - io.missioncenter.MissionCenter
-      - org.gimp.GIMP
       - org.libreoffice.LibreOffice
 
   - notify: true
@@ -24,18 +20,4 @@ configurations:
 
     install: # system flatpaks, all users will have and cannot remove
       - com.github.tchx84.Flatseal
-      - org.gnome.Calculator
-      - org.gnome.Calendar
-      - org.gnome.clocks
-      - org.gnome.Firmware
-      - org.gnome.Logs
-      - org.gnome.Loupe
-      - org.gnome.NautilusPreviewer
-      - org.gnome.Papers
-      - org.gnome.Showtime
-      - org.gnome.Snapshot
-      - org.gnome.TextEditor
       - org.gnome.World.PikaBackup
-
-      # Gerenciador de pacotes
-      - io.github.kolunmi.Bazaar

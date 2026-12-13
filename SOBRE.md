@@ -8,7 +8,8 @@ Usar imagens OCI oferece versatilidade ao permitir configurar o sistema de acord
 mantendo, ao mesmo tempo, um ambiente estável. Ao usar _hardening_ e configurações _default_ auditadas é possível criar
 um sistema mais limpo, seguro e personalizado.
 
-Meu objetivo com caOS é reduzir ao máximo a superfície de ataque. Então, aceitar os riscos remanecentes.
+Meu objetivo com caOS é reduzir ao máximo a superfície de ataque. E, então, aceitar os riscos remanecentes. Portanto, a
+regra que PRECISA ser atingida é: desinstalar qualquer aplicação ou serviço não utilizado.
 
 <div id="header" align="center">
 </div>

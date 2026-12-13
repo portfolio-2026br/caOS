@@ -6,23 +6,45 @@ snippets:
   - |
     set -euo pipefail
 
-    # Não é possível remover o pacote fedora-logos
-    # Remover o pacote gerou impacto muito grande em pacotes dependentes
-    # Remover arquivos individualmente (mais seguro)
-    rm -rf /usr/share/backgrounds/fedora-workstation
+    # Limpar excesso de imagens
+    rm -rf /usr/share/backgrounds/bluefin
     rm -rf /usr/share/backgrounds/gnome
+    rm -rf /usr/share/pixmaps/faces/bluefin
 
-    rm /usr/share/pixmaps/com.intel.media_driver.svg
-    rm /usr/share/pixmaps/com.intel.vaapi_driver.svg
     rm /usr/share/pixmaps/fedora-logo.png
     rm /usr/share/pixmaps/fedora_logo_med.png
     rm /usr/share/pixmaps/fedora-logo-small.png
-    rm /usr/share/pixmaps/fedora_whitelogo.svg
-    rm /usr/share/pixmaps/htop.png
-    rm /usr/share/pixmaps/kasumi.png
-    rm /usr/share/pixmaps/poweredby.png
-    rm /usr/share/pixmaps/sane.png
 
-    # Quem decidiu que duas dúzias de fontes são obrigatórios para todos usuários?
-    # Ainda sustento que as distribuições estão agindo sem pensar e transformando as distros em um depósito de tudo.
-    # Sem planejamento e sem oferecer uma distro com apenas o essencial (portanto, com uma superfície de ataque mínima).
+    # Remover flatpaks? Se um usuário precisar ELE instala
+    rm -rf /usr/share/flatpak/preinstall.d/com.github.PintaProject.Pinta.preinstall
+    rm -rf /usr/share/flatpak/preinstall.d/com.ranfdev.DistroShelf.preinstall
+    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.baobab.preinstall
+    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.Characters.preinstall
+    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.Connections.preinstall
+    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.Contacts
+    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.Decibels.preinstall
+    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.DejaDup.preinstall
+    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.font-viewer.preinstall
+    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.Maps.preinstall
+    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.Weather.preinstall
+    rm -rf /usr/share/flatpak/preinstall.d/org.mozilla.firefox.preinstall
+
+    # Muitas extensões. Primeiro, você precisa do recurso, depois você instala
+    rm -rf /usr/share/gnome-shell/extensions/appindicatorsupport@rgcjonas.gmail.com
+    rm -rf /usr/share/gnome-shell/extensions/blur-my-shell@aunetx
+    rm -rf /usr/share/gnome-shell/extensions/caffeine@patapon.info
+    rm -rf /usr/share/gnome-shell/extensions/custom-command-list@storageb.github.com
+    rm -rf /usr/share/gnome-shell/extensions/fuzzy-application-search@mkhl.codeberg.page
+    rm -rf /usr/share/gnome-shell/extensions/gsconnect@andyholmes.github.io
+    rm -rf /usr/share/gnome-shell/extensions/power-status-color@projectbluefin.io
+    rm -rf /usr/share/gnome-shell/extensions/quicksettings-audio-devices-hider@marcinjahn.com
+    rm -rf /usr/share/gnome-shell/extensions/quicksettings-audio-devices-renamer@marcinjahn.com
+    rm -rf /usr/share/gnome-shell/extensions/syncthing-toggle@projectbluefin.io
+    rm -rf /usr/share/gnome-shell/extensions/tailscale-gnome-qs@tailscale-qs.github.io
+    rm -rf /usr/share/gnome-shell/extensions/tilingshell@ferrarodomenico.com
+
+    # Aplicações que eu quero excluir (apagar os arquivos desktop, por enquanto)
+    rm -f /usr/share/applications/org.gnome.Tour.desktop
+    rm -f /usr/share/applications/org.gnome.Yelp.desktop
+    rm -f /usr/share/applications/org.freedesktop.MalcontentControl.desktop
+    rm -f /usr/share/applications/org.projectbluefin.dakota.TailscaleSetup.desktop
