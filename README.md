@@ -99,7 +99,7 @@ A lista de CVEs ativas no Silverblue é enorme e perturbadora. Portanto, há a n
 
 ## Para migrar para o caOS
 
-A partir de uma máquina com uma versão atômica do Fedora instalada:
+A partir de uma máquina com uma versão do Bluefin Dakota instalada:
 
 - Primeiro, faça o _rebase_ para a imagem não assinada, a fim de instalar as chaves de assinatura e as políticas
   corretas:
@@ -114,7 +114,7 @@ A partir de uma máquina com uma versão atômica do Fedora instalada:
   systemctl reboot
   ```
 
-- Faça _rebase_ para a imagem assinada:
+- Faça _rebase_ para a imagem assinada (esperar nova versão, ocorreu erro ao usar a mesma versão):
 
   ```shell
   sudo bootc switch --enforce-container-sigpolicy ghcr.io/portfolio-2026br/caos

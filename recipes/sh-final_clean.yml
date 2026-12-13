@@ -6,13 +6,8 @@ snippets:
   - |
     set -euo pipefail
 
-    # Arquivos de configuração indesejados
-    rm /etc/yum.repos.d/negativo17-fedora-multimedia.repo
-    rm /etc/yum.repos.d/_copr_rok-cdemu.repo
-    rm /etc/yum.repos.d/_copr_ublue-os-akmods.repo
-
-    rm /etc/xdg/autostart/at-spi-dbus-bus.desktop
-    rm /etc/xdg/autostart/geoclue-demo-agent.desktop
-    rm /etc/xdg/autostart/ibus-mozc-launch-xwayland.desktop
-
-    dnf clean all && rm -rf /var/cache/dnf
+    rm -f /etc/xdg/autostart/at-spi-dbus-bus.desktop
+    rm -f /etc/xdg/autostart/geoclue-demo-agent.desktop
+    rm -f /etc/xdg/autostart/ibus-mozc-launch-xwayland.desktop
+    rm -f /etc/xdg/autostart/snap-userd-autostart.desktop
+    rm -f /etc/xdg/autostart/orca-autostart.desktop
