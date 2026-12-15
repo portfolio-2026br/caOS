@@ -41,6 +41,7 @@ jobs:
             auth.docker.io:443
             brave-browser-rpm-release.s3.brave.com:443
             cdn.extensions.gnome.org:443
+            cdn01.quay.io:443
             cfhcable.dl.sourceforge.net:443
             cfhcable.dl.sourceforge.net:80
             check.trivy.dev:443
@@ -100,6 +101,7 @@ jobs:
             quay.io:443
             raw.githubusercontent.com:443
             registry-1.docker.io:443
+            registry.fedoraproject.org:443
             rekor.sigstore.dev:443
             release-assets.githubusercontent.com:443
             s3.us-east-1.amazonaws.com:443

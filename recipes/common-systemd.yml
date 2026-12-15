@@ -10,9 +10,9 @@ system:
     # We intentionally don't mask the services, because
     # some users may want to use it. But we disable it by default
     # to reduce attack surface, since we don't use it by default.
-    # - systemd-homed-activate.service
-    # - systemd-homed-firstboot.service
-    # - systemd-homed.service
+    - systemd-homed-activate.service
+    - systemd-homed-firstboot.service
+    - systemd-homed.service
 
     - alsa-state.service
     - ModemManager.service
@@ -92,6 +92,9 @@ system:
 
     # Bluefin
     - gnome-remote-desktop.service
+    - netavark-firewalld-reload.service
+    - nvme-discoverd.service
     - speech-dispatcherd.service
+    - systemd-coredumpd.service   # Sistema está estável, eu não quero isto
+    - systemd-nsresourced.service # Este é útil, mas arquivos /etc/subuid existem e eles não podem conviver
     - tailscaled.service
-    - systemd-nsresourced.service

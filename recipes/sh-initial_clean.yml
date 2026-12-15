@@ -28,6 +28,10 @@ snippets:
     rm -rf /usr/share/flatpak/preinstall.d/org.gnome.Maps.preinstall
     rm -rf /usr/share/flatpak/preinstall.d/org.gnome.Weather.preinstall
     rm -rf /usr/share/flatpak/preinstall.d/org.mozilla.firefox.preinstall
+    # Versão oferecida pelo Bluefin é problemática, usar upstream
+    rm -rf /usr/share/flatpak/preinstall.d/bazaar.preinstall
+    # Usar o PeaZip
+    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.FileRoller.preinstall
 
     # Muitas extensões. Primeiro, você precisa do recurso, depois você instala
     rm -rf /usr/share/gnome-shell/extensions/appindicatorsupport@rgcjonas.gmail.com
