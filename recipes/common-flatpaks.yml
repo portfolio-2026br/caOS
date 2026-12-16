@@ -9,15 +9,40 @@ configurations:
 
     install:
       # Usuário é livre para usar ou trocar
-      - app.rufin.rufin
       - io.github.peazip.PeaZip
-      - org.libreoffice.LibreOffice
+      - org.gnome.World.PikaBackup
+      # Úteis para casos de uso específicos
+      # - app.rufin.rufin
+      # - io.github.kolunmi.Bazaar
+      # - io.missioncenter.MissionCenter
+      # - org.virt_manager.virt-manager
+      # - org.virt_manager.virt_manager.Extension.Qemu
+      # ----
+      # - com.dropbox.Client
+      # - org.gimp.GIMP
+      # - org.libreoffice.LibreOffice
+      # ----
+      # - com.github.tchx84.Flatseal
+      # - com.mattjakeman.ExtensionManager
+      # - io.github.flattool.Ignition
 
   - notify: true
     scope: system
     repo:
       title: Flathub (system)
 
-    install: # system flatpaks, all users will have and cannot remove
-      - com.github.tchx84.Flatseal
-      - org.gnome.World.PikaBackup
+    install:
+      # system flatpaks, all users will have and cannot remove
+      - org.gnome.Calculator
+      - org.gnome.Calendar
+      - org.gnome.clocks
+      - org.gnome.Firmware
+      - org.gnome.Logs
+      - org.gnome.Loupe
+      - org.gnome.NautilusPreviewer
+      - org.gnome.Papers
+      - org.gnome.Showtime
+      - org.gnome.Snapshot
+      - org.gnome.TextEditor
+      # Úteis para todos
+      - be.alexandervanhee.gradia

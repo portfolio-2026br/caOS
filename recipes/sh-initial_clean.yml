@@ -15,23 +15,25 @@ snippets:
     rm /usr/share/pixmaps/fedora_logo_med.png
     rm /usr/share/pixmaps/fedora-logo-small.png
 
-    # Remover flatpaks? Se um usuário precisar ELE instala
-    rm -rf /usr/share/flatpak/preinstall.d/com.github.PintaProject.Pinta.preinstall
-    rm -rf /usr/share/flatpak/preinstall.d/com.ranfdev.DistroShelf.preinstall
-    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.baobab.preinstall
-    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.Characters.preinstall
-    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.Connections.preinstall
-    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.Contacts
-    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.Decibels.preinstall
-    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.DejaDup.preinstall
-    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.font-viewer.preinstall
-    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.Maps.preinstall
-    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.Weather.preinstall
-    rm -rf /usr/share/flatpak/preinstall.d/org.mozilla.firefox.preinstall
-    # Versão oferecida pelo Bluefin é problemática, usar upstream
-    rm -rf /usr/share/flatpak/preinstall.d/bazaar.preinstall
-    # Usar o PeaZip
-    rm -rf /usr/share/flatpak/preinstall.d/org.gnome.FileRoller.preinstall
+    # Limpar toda configuração de flatpaks que vem de upstream. É problemática
+    rm -rf /usr/share/flatpak/preinstall.d
+
+    # O flatpak vem configurado muito loucamente de upstream.
+    # Apaga TUDO e avalia se a coisa melhora
+    rm -rf /var/lib/fedora-third-party
+    rm -rf /var/lib/flatpak
+    rm -rf /var/lib/malcontent-timerd
+    rm -rf /var/lib/malcontent-webd
+    rm -rf /var/lib/openvpn
+    rm -rf /var/lib/passim
+    rm -rf /var/lib/snapd
+    # ----
+    rm -rf /var/lib/dnf
+    rm -rf /var/lib/games
+    rm -rf /var/lib/gnome-remote-desktop
+    rm -rf /var/lib/rpm
+    rm -rf /var/lib/samba
+    rm -rf /var/lib/tailscale
 
     # Muitas extensões. Primeiro, você precisa do recurso, depois você instala
     rm -rf /usr/share/gnome-shell/extensions/appindicatorsupport@rgcjonas.gmail.com

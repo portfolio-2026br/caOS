@@ -11,3 +11,6 @@ snippets:
     rm -f /etc/xdg/autostart/ibus-mozc-launch-xwayland.desktop
     rm -f /etc/xdg/autostart/snap-userd-autostart.desktop
     rm -f /etc/xdg/autostart/orca-autostart.desktop
+
+    # Todos os programas restantes parecem úteis ou necessários
+    # - localsearch-3.desktop poderia ser removido, mas buscar pode ser útil
