@@ -1,6 +1,6 @@
 # Sobre o caOS
 
-O `caOS` é uma imagem de contêiner OCI inicializável. O build ocorre no GitHub tendo como base o Fedora Silverblue, a
+O `caOS` é uma imagem de contêiner OCI inicializável. O build ocorre no GitHub tendo como base o Bluefin Dakota[^1], a
 imagem fica disponível em [ghcr.io](https://github.com/portfolio-2026br/caOS/pkgs/container/caos) e é implantada com o
 [bootc](https://bootc.dev/).
 
@@ -40,19 +40,19 @@ Locais onde a personalização, a segurança, a resistência, a baixa manutenç�
 
 > [!IMPORTANT]
 >
-> - Diminuir o tamanho das atualizações;
 > - Oferecer algo como `notas da release` nas atualizações;
 > - Obter uma imagem base limpa para criar a distro.
 
 Desenvolvimento:
 
 - Com o uso de contêiner OCI inicializável como mecanismo de instalação do sistema operacional:
-  - as atualizações custumam ser maiores que ao usar a estratégia de atualização pontual de pacotes;
   - **PERDE-SE** as notas sobre o quê está sendo atualizado e o porquê.
-- Muitos pacotes são instalados DESNECESSARIAMENTE, e dado os pacotes dependentes[^2], não podem ser removidos:
+- Muitos pacotes DESNECESSÁRIOS instalados, e devido a dependências estranhas, não podem ser removidos:
   - As distribuições tem agido de forma irresponsável e incluído tudo nas releases;
   - As distribuições mais parecem a garagem de um acumulador: traz, põe e esquece;
-  - Talvez este problema seja resolvido na futura versão do Fedora Hummingbird.
+  - Talvez este problema seja resolvido na futura versão do Fedora Hummingbird;
+  - No curto prazo preciso de ferramenta `ujust remove <pacote>` para usar durante o build:
+    - A lista de pacote que PRECISAM ser removidos é grande.[^bloated]
 - O driver `ath10k_pci` foi compilado pelo Fedora com suporte habilitado ao `debugfs` (o que é opcional). Eu desabilitei
   o `debugfs` no kernel, desde então o WiFi parou de funcionar:
   - Ou o driver PRECISA ser compilado com `debugfs` (então, NÃO é opcional);
@@ -68,11 +68,11 @@ aplicadas em um esquema A/B, o que permite uma reversão fácil em caso de probl
 
 Por segurança, eu desabilitei as atualizações automáticas. Para atualizar o OS, execute:
 
-- `sudo bootc upgrade`.[^1]
+- `sudo bootc upgrade`.[^2]
 
 Para verificar se existem atualizações disponíveis, execute:
 
-- `sudo bootc upgrade --check`.[^1]
+- `sudo bootc upgrade --check`.[^2]
 
 <p align="right">(<a href="#header">voltar ao topo</a>)</p>
 
@@ -89,21 +89,23 @@ cosign verify --key cosign.pub ghcr.io/portfolio-2026br/caos
 
 ## Próximos Passos
 
-- Basear a distro no `dakota`;
-  - moderno, reconhece e funciona com meu TPM[^3];
-  - tem coisa demais instalada (snap, nvidia, cups, ...), preciso de um método para limpar;
-  - no mínimo, eu preciso mudar meu FDE para usar o TPM. Ou seja, no curto prazo vou formatar usando `dakota`;
 - Copiar hardening da distro `secureblue`;
 
 No futuro seria interessante basear a distro no
 [Fedora Hummingbird](https://fedoramagazine.org/fedora-hummingbird-linux-taking-the-hummingbird-model-to-the-full-os/).
 
 [^1]:
+    Distribuição moderna que reconhece e funciona com meu TPM. Tanto o instalador do Ubuntu quanto o do Fedora não
+    reconheceram meu hardware TPM.
+
+[^2]:
     Este comando não funciona se pacotes `layered` existirem. Pacotes `layered` são RPMs adicionados à imagem base do
     sistema com rpm-ostree, em vez de fazerem parte da imagem original.
 
-[^2]:
-    Veja exemplos nos arquivos `remove-google_noto.yml` e `remove-metodo_entrada.yml`.
-
-[^3]:
-    Tanto o instalador do Ubuntu quanto o do Fedora não reconheceram minha configuração TPM.
+[^bloated]:
+    A lista de ocorrências de segurança no Dakota é três vezes maior que a de ocorrências no Silverblue. Infelizmente,
+    a distro vem com muita coisa desnecessária pré-instalada:
+    - `toolbox` e `distrobox` (apenas um deles é necessário);
+    - `snap`, `flatpak` e `homebrew` (só um é suficiente);
+    - `samba`;
+    - ...
