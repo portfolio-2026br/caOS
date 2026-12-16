@@ -85,6 +85,10 @@ system:
     # Unsandboxed rootful helper service for system flatpak installation
     # Ver CVE-2026-92162
     - flatpak-system-helper.service
+    # Isto gera um impacto grande na capacidade de usar o Bazaar. Provavelmente, devido a:
+    # https://github.com/bazaar-org/bazaar/issues/267
+    # Bazaar é útil, não necessário. CLI funciona bem. Parar o serviço
+    # Não tem como instalar nada em --user, é tudo --system. E isto é um problema!
 
     - mdmonitor.service
     - switcheroo-control
