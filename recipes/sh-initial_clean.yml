@@ -54,3 +54,30 @@ snippets:
     rm -f /usr/share/applications/org.gnome.Yelp.desktop
     rm -f /usr/share/applications/org.freedesktop.MalcontentControl.desktop
     rm -f /usr/share/applications/org.projectbluefin.dakota.TailscaleSetup.desktop
+
+    # Meu primeiro experimento sobre remover pacotes
+    rm /usr/bin/snap
+    rm /usr/bin/snapctl
+    rm -rf /snap
+    rm -rf /usr/lib/snapd
+    rm -f /usr/lib/systemd/system/local-fs.target.wants/snap.mount
+    rm -f /usr/lib/systemd/system/snap.mount
+    rm -f /usr/lib/systemd/system/snapd.*
+    rm -f /usr/lib/systemd/system-environment-generators/snapd-env-generator
+    rm -f /usr/lib/systemd/system-generators/snapd-generator
+    rm -f /usr/lib/systemd/user/snapd.session-agent.service
+    rm -f /usr/lib/systemd/user/snapd.session-agent.socket
+    rm -f /usr/share/dbus-1/session.d/snapd.session-services.conf
+    rm -f /usr/share/dbus-1/system.d/snapd.system-services.conf
+
+    rm -f /etc/apparmor.d/abstractions/snap_browsers
+    rm -f /etc/profile.d/snapd.sh
+    rm -f /etc/systemd/system/cloud-final.service.wants/snapd.seeded.service
+    rm -f /etc/systemd/system/multi-user.target.wants/snapd.apparmor.service
+    rm -f /etc/systemd/system/multi-user.target.wants/snapd.autoimport.service
+    rm -f /etc/systemd/system/multi-user.target.wants/snapd.seeded.service
+    rm -f /etc/systemd/system/multi-user.target.wants/snapd.service
+    rm -f /etc/systemd/system/sockets.target.wants/snapd.socket
+
+    rm -rf /usr/share/snapd
+    rm -f /usr/share/snapd/snapcraft-logo-bird.svg
