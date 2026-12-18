@@ -93,6 +93,7 @@ system:
     - mdmonitor.service
     - switcheroo-control
     - passim.service
+    - malcontent-timerd.service
 
     # Bluefin
     - gnome-remote-desktop.service
