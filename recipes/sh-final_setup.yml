@@ -17,3 +17,7 @@ snippets:
 
     ### Criar o logo ###########################################################
     cp /opt/brave.com/brave-origin/product_logo_256.png /usr/share/pixmaps/brave-origin.png
+
+    ### Isto não foi configurado automaticamente ###############################
+    # Isto não funciona no ambiente de build, mas desejo documentar
+    xdg-settings set default-url-scheme-handler https brave-origin.desktop
