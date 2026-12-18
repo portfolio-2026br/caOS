@@ -55,7 +55,8 @@ snippets:
     rm -f /usr/share/applications/org.freedesktop.MalcontentControl.desktop
     rm -f /usr/share/applications/org.projectbluefin.dakota.TailscaleSetup.desktop
 
-    # Meu primeiro experimento sobre remover pacotes
+    # ##### Ver o arquivo HUMMINBIRD.md ########################################
+    # Remover suporte ao snap
     rm /usr/bin/snap
     rm /usr/bin/snapctl
     rm -rf /snap
@@ -81,3 +82,10 @@ snippets:
 
     rm -rf /usr/share/snapd
     rm -f /usr/share/snapd/snapcraft-logo-bird.svg
+
+    # Remover suporte ao distrobox
+    rm -f /usr/bin/distrobox*
+
+    rm -f /usr/share/bash-completion/completions/distrobox
+    rm -rf /usr/share/licenses/bluefin/distrobox
+    rm -f /usr/share/man/man1/distrobox*
