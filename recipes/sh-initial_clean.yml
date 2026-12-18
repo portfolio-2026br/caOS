@@ -89,3 +89,33 @@ snippets:
     rm -f /usr/share/bash-completion/completions/distrobox
     rm -rf /usr/share/licenses/bluefin/distrobox
     rm -f /usr/share/man/man1/distrobox*
+
+    # Remover suporte ao CUPS
+    rm -f /etc/apparmor.d/abstractions/cups-client
+    rm -rf /etc/cups
+    rm -rf /etc/cupshelpers
+    rm -f /etc/dbus-1/system.d/cups.conf
+    rm -f /etc/pam.d/cups
+    rm -f /etc/systemd/system/cups*
+    rm -f /etc/systemd/system/multi-user.target.wants/cups*
+    rm -f /etc/systemd/system/sockets.target.wants/cups*
+
+    rm -f /usr/bin/cups*
+    rm -rf /usr/lib/cups
+    rm -f /usr/lib/python3.14/site-packages/cups.cpython-314-x86_64-linux-gnu.so
+    rm -rf /usr/lib/python3.14/site-packages/cupshelpers
+    rm -rf /usr/lib/python3.14/site-packages/cupshelpers-1.0-py3.14.egg-info
+    rm -f /usr/lib/systemd/system/cups*
+    rm -f /usr/lib/sysusers.d/cups.conf
+    rm -rf /usr/lib/x86_64-linux-gnu/cups
+    rm -f /usr/libexec/cups-pk-helper-mechanism
+    rm -f /usr/share/applications/cups.desktop
+
+    rm -rf /usr/share/cups
+    rm -rf /usr/share/doc/cups
+
+    rm -f /usr/share/man/man1/cups*
+    rm -f /usr/share/man/man5/cups*
+    rm -f /usr/share/man/man8/cups*
+    rm -rf /usr/share/ppd/cupsfilters
+    rm -f /usr/share/system-config-printer/cupspk.py
