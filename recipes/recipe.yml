@@ -17,7 +17,6 @@ stages:
           - install_brave.sh
           - install_littlesnitch.sh
           - install_msfonts.sh
-          - install_vscode.sh
 
 modules:
   # Copy files built above #####################################################
@@ -55,11 +54,6 @@ modules:
     from: prepare
     src: /tmp/littlesnitch/usr/lib/systemd/system/littlesnitch.service
     dest: /etc/systemd/system
-
-  - type: copy
-    from: prepare
-    src: /tmp/vscode
-    dest: /
 
   # Limpeza inicial, flatpaks e systemd ########################################
   - from-file: sh-initial_clean.yml
