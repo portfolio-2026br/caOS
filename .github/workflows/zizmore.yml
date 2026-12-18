@@ -1,5 +1,5 @@
 ---
-name: Security Analysis
+name: Zizmor
 
 on:
   push:
