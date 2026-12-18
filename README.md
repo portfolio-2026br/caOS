@@ -87,11 +87,12 @@ executado em Ubuntu 24.04 em uma Toolbox.
 
 ### CVEs Ativas
 
-A lista de CVEs ativas no Silverblue é enorme e perturbadora. Portanto, há a necessidade e urgência de limpar o caOS:
+A lista de CVEs ativas no Silverblue é enorme e perturbadora. Portanto, há a necessidade e urgência de
+[limpar o caOS](HUMMINBIRD.md):
 
 <div id="CVEs" align="center">
 
-[![CVEs detectadas no Silverblue](images/CVE.png)](https://github.com/portfolio-2026br/caOS/security/code-scanning)
+[![CVEs detectadas](images/CVE.png)](https://github.com/portfolio-2026br/caOS/security/code-scanning)
 
 </div>
 
