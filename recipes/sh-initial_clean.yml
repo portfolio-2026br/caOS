@@ -119,3 +119,18 @@ snippets:
     rm -f /usr/share/man/man8/cups*
     rm -rf /usr/share/ppd/cupsfilters
     rm -f /usr/share/system-config-printer/cupspk.py
+
+    # Remover suporte ao samba
+    rm -rf /etc/apparmor.d/abstractions/samba
+    rm -f /etc/apparmor.d/samba*
+    rm -rf /etc/samba
+
+    rm -f /usr/bin/samba*
+    rm -f /usr/bin/smbd
+    rm -f /usr/bin/smbcacls
+    rm -f /usr/bin/smbclient
+    rm -f /usr/bin/smbcontrol
+    rm -f /usr/bin/smbcquotas
+    rm -f /usr/bin/smbd
+
+    rm -rf /usr/libexec/samba
