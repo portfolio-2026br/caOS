@@ -100,6 +100,6 @@ system:
     - netavark-firewalld-reload.service
     - nvme-discoverd.service
     - speech-dispatcherd.service
-    - systemd-coredumpd.service   # Sistema está estável, eu não quero isto
+    - systemd-coredumpd.service # Sistema está estável, eu não quero isto
     - systemd-nsresourced.service # Este é útil, mas arquivos /etc/subuid existem e eles não podem conviver
     - tailscaled.service

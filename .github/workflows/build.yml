@@ -1,3 +1,4 @@
+---
 name: BlueBuild
 on:
   schedule:
@@ -131,15 +132,15 @@ jobs:
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          image-ref: 'ghcr.io/portfolio-2026br/caos:latest'
-          format: 'sarif'
-          output: 'results.sarif'
+          image-ref: "ghcr.io/portfolio-2026br/caos:latest"
+          format: "sarif"
+          output: "results.sarif"
           ignore-unfixed: true
           scanners: "vuln"
-          severity: 'CRITICAL,HIGH'
-          vuln-type: 'os,library'
+          severity: "CRITICAL,HIGH"
+          vuln-type: "os,library"
 
       - name: Upload Trivy results to Security tab
         uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
-          sarif_file: 'results.sarif'
+          sarif_file: "results.sarif"

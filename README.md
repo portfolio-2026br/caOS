@@ -59,7 +59,7 @@ As imagens são assinadas digitalmente e a assinatura é reconhecida pelo sistem
 Um sistema operacional que vem com `brave-origin` e `littesnitch` pré-instalados de fábrica, com DNS seguro via filtro
 de malware e DoT.
 
-O `littesnitch` é um aplicativo de segurança da Web que filtra solicitações para a Internet e usa a listas de bloqueio
+O `littesnitch` é um aplicativo de segurança da Web que filtra solicitações para a internet e usa a listas de bloqueio
 para impedir que endpoints acessem sites mal-intencionados:
 
 <div id="Seguro" align="center">
@@ -96,7 +96,8 @@ A lista de CVEs ativas no Silverblue é enorme e perturbadora. Portanto, há a n
 
 </div>
 
-A lista de ocorrências de segurança no Dakota é três vezes maior que a de ocorrências no Silverblue. Limpar, limpar, limpar.
+A lista de ocorrências de segurança no Dakota é três vezes maior que a de ocorrências no Silverblue. Limpar, limpar,
+limpar.
 
 <p align="right">(<a href="#header">voltar ao topo</a>)</p>
 

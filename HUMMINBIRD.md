@@ -1,4 +1,3 @@
-
 # Hummingbird Mindset
 
 Um dos objetivos deste projeto é aplicar a filosofia por trás da concepção do

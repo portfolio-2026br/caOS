@@ -18,23 +18,23 @@
 // More info at https://github.com/portfolio-2026br/engenharia-software
 
 module.exports = {
-	// Overrides for Markdown
-	overrides: [
-		{
-			files: ["**/*.md"],
-			options: {
-				proseWrap: "always",
-				printWidth: 120,
-			},
-		},
-		// Change the defaults for JavaScript, since linters don't understand each other.
-		{
-			files: ["**/*.js"],
-			options: {
-				semi: false,
-				singleQuote: true,
-				trailingComma: "none",
-			},
-		},
-	],
-};
+  // Overrides for Markdown
+  overrides: [
+    {
+      files: ['**/*.md'],
+      options: {
+        proseWrap: 'always',
+        printWidth: 120
+      }
+    },
+    // Change the defaults for JavaScript, since linters don't understand each other.
+    {
+      files: ['**/*.js'],
+      options: {
+        semi: false,
+        singleQuote: true,
+        trailingComma: 'none'
+      }
+    }
+  ]
+}

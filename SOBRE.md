@@ -54,7 +54,7 @@ Desenvolvimento:
   - No curto prazo preciso de ferramenta `ujust remove <pacote>` para usar durante o build:
     - A lista de pacote que PRECISAM ser removidos é grande.[^bloated]
 - O driver `ath10k_pci` foi compilado pelo Fedora com suporte habilitado ao `debugfs` (o que é opcional). Eu desabilitei
-  o `debugfs` no kernel, desde então o WiFi parou de funcionar:
+  o `debugfs` no kernel, desde então o Wi-Fi parou de funcionar:
   - Ou o driver PRECISA ser compilado com `debugfs` (então, NÃO é opcional);
   - Ou o Fedora NÃO deveria incluir na versão final sofware demo compilado com flags de teste.
 
@@ -103,8 +103,9 @@ No futuro seria interessante basear a distro no
     sistema com rpm-ostree, em vez de fazerem parte da imagem original.
 
 [^bloated]:
-    A lista de ocorrências de segurança no Dakota é três vezes maior que a de ocorrências no Silverblue. Infelizmente,
-    a distro vem com muita coisa desnecessária pré-instalada:
+    A lista de ocorrências de segurança no Dakota é três vezes maior que a de ocorrências no Silverblue. Infelizmente, a
+    distro vem com muita coisa desnecessária pré-instalada:
+
     - `toolbox` e `distrobox` (apenas um deles é necessário);
     - `snap`, `flatpak` e `homebrew` (só um é suficiente);
     - `samba`;

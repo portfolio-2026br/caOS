@@ -64,10 +64,9 @@ modules:
   - type: gnome-extensions
     install:
       - 9975 # Better Tray Icons
-        # https://extensions.gnome.org/extension/9975/dash-to-dock/
+      # https://extensions.gnome.org/extension/9975/dash-to-dock/
       - 307 # Dash-to-Dock
-        # https://extensions.gnome.org/extension/307/dash-to-dock/
-        # You can also specify PK ID number from the extension URL
+      # https://extensions.gnome.org/extension/307/dash-to-dock/
 
   # Ambiente pronto, software instalado. Ajustar o OS
   - type: files
