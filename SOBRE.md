@@ -66,9 +66,8 @@ O modelo baseado em imagens garante que as atualizações sejam atômicas, rever
 baixa uma imagem de contêiner completa, em vez de aplicar atualizações individuais de pacotes. As atualizações são
 aplicadas em um esquema A/B, o que permite uma reversão fácil em caso de problemas.
 
-Por segurança, eu desabilitei as atualizações automáticas. Para atualizar o OS, execute:
-
-- `sudo bootc upgrade`.[^2]
+Decidi usar o [Control Center](images/UpdateNotification.png) para gerenciar atualizações. Desta forma, as atualizações
+podem ocorrer ou não de forma automática, de acordo com a necessidade ou preferência do usuário.
 
 Para verificar se existem atualizações disponíveis, execute:
 
