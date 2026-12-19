@@ -7,6 +7,7 @@ Distribuição Linux de uso pessoal baseada no **Universal Blue**.
 [![CodeQL](https://github.com/portfolio-2026br/caOS/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/portfolio-2026br/caOS/actions/workflows/github-code-scanning/codeql)
 [![Semgrep QA](https://github.com/portfolio-2026br/caOS/actions/workflows/semprep.yml/badge.svg)](https://github.com/portfolio-2026br/caOS/actions/workflows/semprep.yml)
 [![Zizmore QA](https://github.com/portfolio-2026br/caOS/actions/workflows/zizmore.yml/badge.svg?label=CI)](https://github.com/portfolio-2026br/caOS/actions/workflows/zizmore.yml)
+[![BlueBuild](https://github.com/portfolio-2026br/caOS/actions/workflows/build.yml/badge.svg)](https://github.com/portfolio-2026br/caOS/actions/workflows/build.yml)
 
 </div>
 
