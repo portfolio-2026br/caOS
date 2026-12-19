@@ -6,4 +6,15 @@ Um dos objetivos deste projeto é aplicar a filosofia por trás da concepção d
 Para atestar que esta estratégia é acertada, avalie que a remoção de apenas um pacote da imagem final do caOS reduziu a
 lista de problemas de segurança em impressionantes 48 itens. Confira:
 
-[![CVEs detectadas](images/ClosingCVEs.png)](https://github.com/portfolio-2026br/caOS/security/code-scanning)
+[![CVEs snap](images/ClosingCVEs-snap.png)](https://github.com/portfolio-2026br/caOS/security/code-scanning)
+
+Existem várias CVEs preocupantes em bibliotecas `go`, as correções já foram publicadas `upstream` mas algum processo
+interno do Bluefin impede a atualização imediata. Portanto, pacotes necessários dependentes destas bibliotecas irão
+continuar **suceptíveis a falhas corrigidas**.
+
+## Versão Final
+
+Dito isto, a versão final do caOS contém, no final de 2026, cerca de 80 falhas de segurança que **JÁ FORAM CORRIDIDAS**
+`upstream`:
+
+![CVEs detectadas](images/ClosingCVEs-bluefinTools.png)
