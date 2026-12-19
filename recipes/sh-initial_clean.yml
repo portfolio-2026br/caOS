@@ -175,3 +175,7 @@ snippets:
 
     find /usr/lib/locale -mindepth 1 -type d -maxdepth 1 ! -name 'pt_BR' ! -name 'pt_BR.utf8' ! -name 'pt' ! -name 'en' ! -name 'en_US' ! -name 'C.utf8'   -exec rm -rf -- {} +
     find /usr/share/locale -mindepth 1 -type d -maxdepth 1 ! -name 'pt_BR' ! -name 'pt' ! -name 'en' ! -name 'en_US' ! -name 'C.utf8' -exec rm -rf -- {} +
+
+    # Conforme vemos em https://lists.centos.org/pipermail/centos/2017-October/341338.html
+    # Este é um hack horrível. Muito horrível, mas mundo Linux ainda não entende nada sobre organização e objetivos
+    rm /usr/share/dbus-1/services/org.a11y.Bus.service
