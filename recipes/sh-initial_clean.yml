@@ -135,6 +135,39 @@ snippets:
 
     rm -rf /usr/libexec/samba
 
+    # Programas uBlue que eu, na maioria dos casos, nem sei para que servem
+    rm -f /usr/bin/incus
+    rm -f /usr/bin/incus-migrate
+    rm -f /usr/lib/modules-load.d/incus.conf
+    rm -f /usr/lib/systemd/system/incus-*
+    rm -f /usr/lib/sysusers.d/incus.conf
+    rm -f /usr/lib/tmpfiles.d/incus.conf
+    rm -rf /usr/libexec/incus
+    rm -f /usr/share/bash-completion/completions/incus
+
+    rm -f /usr/bin/uwelcome
+    rm -f /etc/profile.d/uwelcome.sh
+
+    # rm -f /usr/bin/uupd      # este pode ser útil manter
+
+    # Correção ignorada, por enquanto.
+    # usr/lib/python3.14/site-packages/setuptools-83.0.0.dist-info/METADATA:1
+
+    rm -f /usr/bin/umotd
+    rm -f /usr/bin/tailscaled  # este está em uso mas eu quero que morra
+    rm -f /usr/bin/tailscale
+    rm -f /etc/systemd/system/multi-user.target.wants/tailscaled.service
+    rm -f /usr/lib/systemd/system/tailscaled.service
+    rm -f /usr/bin/syncthing
+    rm -f /usr/bin/skopeo
+    rm -f /usr/bin/gum
+    rm -f /usr/bin/cosign
+
+    rm -f /usr/bin/vim
+    rm -f /usr/bin/vimdiff
+    rm -f /usr/bin/vimtutor
+    rm -rf /usr/share/vim
+
     # Remover locales
     echo "### REMOVED Locales ############################################################"
     find /usr/lib/locale -mindepth 1 -type d -maxdepth 1 ! -name 'pt_BR' ! -name 'pt_BR.utf8' ! -name 'pt' ! -name 'en' ! -name 'en_US' ! -name 'C.utf8' -print
