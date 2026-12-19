@@ -17,7 +17,7 @@ set -euo pipefail
 source helper.sh
 
 # **RUN MANUAL-DEPENDABOT AND UPDATE CHECKSUM**
-do_safe_get https://github.com/brave/brave-browser/releases/download/v1.101.63/brave-origin-1.101.63-1.x86_64.rpm brave.rpm
+do_safe_get https://github.com/brave/brave-browser/releases/download/v1.101.67/brave-origin-1.101.67-1.x86_64.rpm brave.rpm
 
 # Extrai arquivos do rpm
 mkdir -p /tmp/brave
