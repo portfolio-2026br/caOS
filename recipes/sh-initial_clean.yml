@@ -159,7 +159,7 @@ snippets:
     rm -f /etc/systemd/system/multi-user.target.wants/tailscaled.service
     rm -f /usr/lib/systemd/system/tailscaled.service
     rm -f /usr/bin/syncthing
-    rm -f /usr/bin/skopeo
+    # rm -f /usr/bin/skopeo é necessário na atualização
     rm -f /usr/bin/gum
     rm -f /usr/bin/cosign
 

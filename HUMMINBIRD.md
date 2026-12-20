@@ -14,7 +14,7 @@ continuar **suceptíveis a falhas corrigidas**.
 
 ## Versão Final
 
-Dito isto, a versão final do caOS contém, no final de 2026, cerca de 80 falhas de segurança que **JÁ FORAM CORRIDIDAS**
+Dito isto, a versão final do caOS contém, no final de 2026, cerca de 90 falhas de segurança que **JÁ FORAM CORRIDIDAS**
 `upstream`:
 
 ![CVEs detectadas](images/ClosingCVEs-bluefinTools.png)
