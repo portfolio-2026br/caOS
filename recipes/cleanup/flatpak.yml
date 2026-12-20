@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+
+type: script
+snippets:
+  - |
+    set -euo pipefail
+
+    # ### Apenas recursos sendo usados ou necessários devem permanecer instalados
+
+    # --------------------------------------------------------------------------------
+    # O flatpak veio configurado de forma muito estranha
+    # Apagar TUDO tornou o problema gerenciável
+    # --------------------------------------------------------------------------------
+
+    # Limpar flatpak
+    rm -rf /usr/share/flatpak/preinstall.d

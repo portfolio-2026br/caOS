@@ -1,0 +1,21 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+
+type: script
+snippets:
+  - |
+    set -euo pipefail
+
+    # ### Apenas recursos sendo usados ou necessários devem permanecer instalados
+
+    # Remover locales que ocupam muuuito espaço
+    echo "### REMOVED Locales ############################################################"
+    find /usr/lib/locale -mindepth 1 -type d -maxdepth 1 ! -name 'pt_BR' ! -name 'pt_BR.utf8' ! -name 'pt' ! -name 'en' ! -name 'en_US' ! -name 'C.utf8' -print
+    find /usr/share/locale -mindepth 1 -type d -maxdepth 1 ! -name 'pt_BR' ! -name 'pt' ! -name 'en' ! -name 'en_US' ! -name 'C.utf8' -print
+
+    find /usr/lib/locale -mindepth 1 -type d -maxdepth 1 ! -name 'pt_BR' ! -name 'pt_BR.utf8' ! -name 'pt' ! -name 'en' ! -name 'en_US' ! -name 'C.utf8'   -exec rm -rf -- {} +
+    find /usr/share/locale -mindepth 1 -type d -maxdepth 1 ! -name 'pt_BR' ! -name 'pt' ! -name 'en' ! -name 'en_US' ! -name 'C.utf8' -exec rm -rf -- {} +
+
+    # Conforme vemos em https://lists.centos.org/pipermail/centos/2017-October/341338.html
+    # Este é um hack horrível, mas necessário. Mundo Linux ainda não entende nada sobre organização
+    rm /usr/share/dbus-1/services/org.a11y.Bus.service

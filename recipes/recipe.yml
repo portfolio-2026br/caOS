@@ -55,10 +55,20 @@ modules:
     src: /tmp/littlesnitch/usr/lib/systemd/system/littlesnitch.service
     dest: /etc/systemd/system
 
-  # Limpeza inicial, flatpaks e systemd ########################################
+  # Limpeza inicial ############################################################
+  # A filosofia para excluir está documentada em HUMMINBIRD.md
+  # ############################################################################
   - from-file: sh-initial_clean.yml
+  - from-file: cleanup/flatpak.yml
+  - from-file: cleanup/gnome.yml
+  - from-file: cleanup/mustdie.yml
+  - from-file: cleanup/unused.yml
+
+  # Instalação de fontes e flatpaks ############################################
   - from-file: common-fonts.yml
   - from-file: common-flatpaks.yml
+
+  # Remoção de serviços systemd ################################################
   - from-file: common-systemd.yml
 
   - type: gnome-extensions

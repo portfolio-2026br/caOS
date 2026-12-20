@@ -1,0 +1,31 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+
+type: script
+snippets:
+  - |
+    set -euo pipefail
+
+    # ### Apenas recursos sendo usados ou necessários devem permanecer instalados
+
+    # --------------------------------------------------------------------------------
+    # O flatpak veio configurado de forma muito estranha de upstream
+    # Apagar TUDO e avaliar
+    # --------------------------------------------------------------------------------
+
+    # Resíduos ou aplicações consideradas nocivas
+    # Eu quero remover isto do ambiente de build
+    rm -rf /var/lib/fedora-third-party
+    rm -rf /var/lib/flatpak
+    rm -rf /var/lib/malcontent-timerd
+    rm -rf /var/lib/malcontent-webd
+    rm -rf /var/lib/openvpn
+    rm -rf /var/lib/passim
+    rm -rf /var/lib/snapd
+    # ----
+    rm -rf /var/lib/dnf
+    rm -rf /var/lib/games
+    rm -rf /var/lib/gnome-remote-desktop
+    rm -rf /var/lib/rpm
+    rm -rf /var/lib/samba
+    rm -rf /var/lib/tailscale
