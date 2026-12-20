@@ -6,56 +6,9 @@ snippets:
   - |
     set -euo pipefail
 
-    # Limpar excesso de imagens
-    rm -rf /usr/share/backgrounds/bluefin
-    rm -rf /usr/share/backgrounds/gnome
-    rm -rf /usr/share/pixmaps/faces/bluefin
-
-    rm /usr/share/pixmaps/fedora-logo.png
-    rm /usr/share/pixmaps/fedora_logo_med.png
-    rm /usr/share/pixmaps/fedora-logo-small.png
-
-    # Limpar toda configuração de flatpaks que vem de upstream. É problemática
-    rm -rf /usr/share/flatpak/preinstall.d
-
-    # O flatpak vem configurado muito loucamente de upstream.
-    # Apaga TUDO e avalia se a coisa melhora
-    rm -rf /var/lib/fedora-third-party
-    rm -rf /var/lib/flatpak
-    rm -rf /var/lib/malcontent-timerd
-    rm -rf /var/lib/malcontent-webd
-    rm -rf /var/lib/openvpn
-    rm -rf /var/lib/passim
-    rm -rf /var/lib/snapd
-    # ----
-    rm -rf /var/lib/dnf
-    rm -rf /var/lib/games
-    rm -rf /var/lib/gnome-remote-desktop
-    rm -rf /var/lib/rpm
-    rm -rf /var/lib/samba
-    rm -rf /var/lib/tailscale
-
-    # Muitas extensões. Primeiro, você precisa do recurso, depois você instala
-    rm -rf /usr/share/gnome-shell/extensions/appindicatorsupport@rgcjonas.gmail.com
-    rm -rf /usr/share/gnome-shell/extensions/blur-my-shell@aunetx
-    rm -rf /usr/share/gnome-shell/extensions/caffeine@patapon.info
-    rm -rf /usr/share/gnome-shell/extensions/custom-command-list@storageb.github.com
-    rm -rf /usr/share/gnome-shell/extensions/fuzzy-application-search@mkhl.codeberg.page
-    rm -rf /usr/share/gnome-shell/extensions/gsconnect@andyholmes.github.io
-    rm -rf /usr/share/gnome-shell/extensions/power-status-color@projectbluefin.io
-    rm -rf /usr/share/gnome-shell/extensions/quicksettings-audio-devices-hider@marcinjahn.com
-    rm -rf /usr/share/gnome-shell/extensions/quicksettings-audio-devices-renamer@marcinjahn.com
-    rm -rf /usr/share/gnome-shell/extensions/syncthing-toggle@projectbluefin.io
-    rm -rf /usr/share/gnome-shell/extensions/tailscale-gnome-qs@tailscale-qs.github.io
-    rm -rf /usr/share/gnome-shell/extensions/tilingshell@ferrarodomenico.com
-
-    # Aplicações que eu quero excluir (apagar os arquivos desktop, por enquanto)
-    rm -f /usr/share/applications/org.gnome.Tour.desktop
-    rm -f /usr/share/applications/org.gnome.Yelp.desktop
-    rm -f /usr/share/applications/org.freedesktop.MalcontentControl.desktop
-    rm -f /usr/share/applications/org.projectbluefin.dakota.TailscaleSetup.desktop
-
     # ##### Ver o arquivo HUMMINBIRD.md ########################################
+    # A filosofia usada para excluir está documentada lá
+
     # Remover suporte ao snap
     rm /usr/bin/snap
     rm /usr/bin/snapctl
@@ -148,18 +101,16 @@ snippets:
     rm -f /usr/bin/uwelcome
     rm -f /etc/profile.d/uwelcome.sh
 
-    # rm -f /usr/bin/uupd      # este pode ser útil manter
-
     # Correção ignorada, por enquanto.
     # usr/lib/python3.14/site-packages/setuptools-83.0.0.dist-info/METADATA:1
 
     rm -f /usr/bin/umotd
     rm -f /usr/bin/tailscaled  # este está em uso mas eu quero que morra
+    rm /usr/share/applications/org.projectbluefin.dakota.TailscaleSetup.desktop
     rm -f /usr/bin/tailscale
     rm -f /etc/systemd/system/multi-user.target.wants/tailscaled.service
     rm -f /usr/lib/systemd/system/tailscaled.service
     rm -f /usr/bin/syncthing
-    # rm -f /usr/bin/skopeo é necessário na atualização
     rm -f /usr/bin/gum
     rm -f /usr/bin/cosign
 
@@ -168,14 +119,12 @@ snippets:
     rm -f /usr/bin/vimtutor
     rm -rf /usr/share/vim
 
-    # Remover locales
-    echo "### REMOVED Locales ############################################################"
-    find /usr/lib/locale -mindepth 1 -type d -maxdepth 1 ! -name 'pt_BR' ! -name 'pt_BR.utf8' ! -name 'pt' ! -name 'en' ! -name 'en_US' ! -name 'C.utf8' -print
-    find /usr/share/locale -mindepth 1 -type d -maxdepth 1 ! -name 'pt_BR' ! -name 'pt' ! -name 'en' ! -name 'en_US' ! -name 'C.utf8' -print
+    # Estão em uso e/ou são necessárias
+    # rm -f /usr/bin/skopeo    # é necessário na atualização
+    # rm -f /usr/bin/uupd      # este parece ser útil manter
 
-    find /usr/lib/locale -mindepth 1 -type d -maxdepth 1 ! -name 'pt_BR' ! -name 'pt_BR.utf8' ! -name 'pt' ! -name 'en' ! -name 'en_US' ! -name 'C.utf8'   -exec rm -rf -- {} +
-    find /usr/share/locale -mindepth 1 -type d -maxdepth 1 ! -name 'pt_BR' ! -name 'pt' ! -name 'en' ! -name 'en_US' ! -name 'C.utf8' -exec rm -rf -- {} +
-
-    # Conforme vemos em https://lists.centos.org/pipermail/centos/2017-October/341338.html
-    # Este é um hack horrível. Muito horrível, mas mundo Linux ainda não entende nada sobre organização e objetivos
-    rm /usr/share/dbus-1/services/org.a11y.Bus.service
+    # Desinstalar aplicativos
+    source cleanup/flatpak.sh
+    source cleanup/gnome.sh
+    source cleanup/mustdie.sh
+    source cleanup/useless.sh
