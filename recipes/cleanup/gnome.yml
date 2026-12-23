@@ -31,9 +31,18 @@ snippets:
     rm -rf /usr/share/gnome-shell/extensions/tailscale-gnome-qs@tailscale-qs.github.io
     rm -rf /usr/share/gnome-shell/extensions/tilingshell@ferrarodomenico.com
 
+    # Limpar ORCA
+    # Must die app
+    rm /usr/bin/orca
+    rm /usr/share/applications/orca.desktop
+    rm -rf /usr/lib/python3.14/site-packages/orca
+    rm -rf /usr/share/help/*/orca
+    rm -rf /usr/share/licenses/gnome/orca
+
     # Limpar aplicações
     # Must die app
     # -> como não sei como excluir, apagar os arquivos desktop
+    rm /usr/share/applications/bluefin-help.desktop
+    rm /usr/share/applications/org.freedesktop.MalcontentControl.desktop
     rm /usr/share/applications/org.gnome.Tour.desktop
     rm /usr/share/applications/org.gnome.Yelp.desktop
-    rm /usr/share/applications/org.freedesktop.MalcontentControl.desktop

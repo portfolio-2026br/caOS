@@ -19,3 +19,10 @@ snippets:
     # Conforme vemos em https://lists.centos.org/pipermail/centos/2017-October/341338.html
     # Este é um hack horrível, mas necessário. Mundo Linux ainda não entende nada sobre organização
     rm /usr/share/dbus-1/services/org.a11y.Bus.service
+
+    rm /usr/share/applications/rygel.desktop
+    rm /usr/share/applications/rygel-preferences.desktop
+    rm /usr/bin/rygel
+    rm -rf /usr/libexec/rygel
+    rm -rf /usr/share/licenses/gnome/rygel
+    rm -rf /usr/share/rygel
