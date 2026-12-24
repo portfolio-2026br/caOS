@@ -26,3 +26,51 @@ snippets:
     rm -rf /usr/libexec/rygel
     rm -rf /usr/share/licenses/gnome/rygel
     rm -rf /usr/share/rygel
+
+    # ##########################################################################
+    # Este é um teste AGRESSIVO de remoção de componentes de software
+    # - os itens removidos PODEM SER ÚTEIS em computadores mais novos e/ou no futuro
+    # ##########################################################################
+
+    # Almost all of it is Qualcomm ARM SoC firmware
+    # https://github.com/projectbluefin/dakota/issues/1973
+    rm -rf /usr/lib/firmware/qcom/
+
+    # Descartados no Utah
+    rm /usr/bin/analyze
+    rm /usr/bin/bdftruncate
+    rm /usr/bin/bscalc
+    rm /usr/bin/bzfless
+    rm /usr/bin/cd-convert
+    rm /usr/bin/chardetect
+    rm /usr/bin/chezdav
+    rm /usr/bin/chkcon
+    rm /usr/bin/cllayerinfo
+    rm /usr/bin/cvt
+    rm /usr/bin/cxpm
+    rm /usr/bin/econftool
+    rm /usr/bin/fastbase64
+    rm /usr/bin/fastbase64.coreutils
+    rm /usr/bin/gc
+    rm /usr/bin/gentest
+    rm /usr/bin/import_interpolation
+    rm /usr/bin/isotest
+    rm /usr/bin/lvm-cache-stats
+    rm /usr/bin/mako-render
+    rm /usr/bin/manette-test
+
+    rm /usr/bin/pa-info
+    rm /usr/bin/pcf2vpnc
+    rm /usr/bin/playout
+    rm /usr/bin/proxy
+    rm /usr/bin/rpcgen
+    rm /usr/bin/ssccli
+    rm /usr/bin/substrings.pl
+    rm /usr/bin/sutf
+    rm /usr/bin/ucs2any
+    rm /usr/bin/vfat-resize
+    rm /usr/bin/volume_key
+    rm /usr/bin/yuvconvert
+
+    # Há muito mais coisas em baselines/GAP.md que merecem atenção
+    # - mas são pacotes e NÃO tenho informações sobre pacotes no Bluefin
