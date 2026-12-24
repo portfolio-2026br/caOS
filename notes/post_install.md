@@ -20,6 +20,9 @@ gsettings set org.gnome.desktop.background picture-uri-dark "file:///usr/share/b
 # Desabilitar parte do inferno multicast #######################################
 # gvfs starts wsdd, which then opens port *. Pacote não pode ser removido.
 gsettings set org.gnome.system.wsdd display-mode 'disabled'
+
+# Já estava desabilitado, mas vou documentar.
+gsettings set org.gnome.system.smb display-mode 'disabled'
 ```
 
 # Outras observações
@@ -29,7 +32,7 @@ gsettings set org.gnome.system.wsdd display-mode 'disabled'
 - Achei a extensão "Better Tray Icons" mais interessante que appindicator da Canonical.
 
 Como eu já escrevi em outra parte, preciso que o Bluefin forneça mais informações sobre pacotes instalados e seu
-conteúdo e/ou função. Assim, eu consego remover adequadamente pacotes que hoje eu apenas removo parcialmente.
+conteúdo e/ou função. Assim, eu consigo remover adequadamente pacotes que hoje eu apenas removo parcialmente.
 
 O caso Rygel é emblemático:
 - está instalado, o .desktop NÃO é listado, e ninguém é informado da existência do software;
