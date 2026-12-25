@@ -84,8 +84,9 @@ modules:
       - source: system
         destination: / # copies 'files/system/*'' into image's root folder '/'
 
-  # Regenerate initramfs to customize plymouth theming
-  # - type: initramfs
+  - type: gschema-overrides
+    include:
+      - caos.gschema.override
 
   # Finalização ################################################################
   - type: os-release

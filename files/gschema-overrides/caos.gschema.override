@@ -1,0 +1,14 @@
+[org.gnome.desktop.interface]
+icon-theme='Yaru'
+
+[org.gnome.desktop.interface]
+cursor-theme='Yaru'
+
+[org.gnome.system.wsdd]
+display-mode='disabled'
+
+[org.gnome.system.smb]
+display-mode='disabled'
+
+[org.gnome.desktop.interface]
+color-scheme='prefer-dark'
