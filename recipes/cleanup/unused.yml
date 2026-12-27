@@ -17,9 +17,11 @@ snippets:
     find /usr/share/locale -mindepth 1 -type d -maxdepth 1 ! -name 'pt_BR' ! -name 'pt' ! -name 'en' ! -name 'en_US' ! -name 'C.utf8' -exec rm -rf -- {} +
 
     # Conforme vemos em https://lists.centos.org/pipermail/centos/2017-October/341338.html
-    # Este é um hack horrível, mas necessário. Mundo Linux ainda não entende nada sobre organização
+    # Este é um hack horrível, mas necessário. Mundo Linux não é bom em manter organizado
     rm /usr/share/dbus-1/services/org.a11y.Bus.service
 
+    # ##########################################################################
+    # Rygel
     rm /usr/share/applications/rygel.desktop
     rm /usr/share/applications/rygel-preferences.desktop
     rm /usr/bin/rygel
@@ -28,14 +30,11 @@ snippets:
     rm -rf /usr/share/rygel
 
     # ##########################################################################
-    # Este é um teste AGRESSIVO de remoção de componentes de software
-    # - os itens removidos PODEM SER ÚTEIS em computadores mais novos e/ou no futuro
-    # ##########################################################################
-
     # Almost all of it is Qualcomm ARM SoC firmware
     # https://github.com/projectbluefin/dakota/issues/1973
     rm -rf /usr/lib/firmware/qcom/
 
+    # ##########################################################################
     # Descartados no Utah
     rm /usr/bin/analyze
     rm /usr/bin/bdftruncate
@@ -71,6 +70,3 @@ snippets:
     rm /usr/bin/vfat-resize
     rm /usr/bin/volume_key
     rm /usr/bin/yuvconvert
-
-    # Há muito mais coisas em baselines/GAP.md que merecem atenção
-    # - mas são pacotes e NÃO tenho informações sobre pacotes no Bluefin
