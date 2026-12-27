@@ -34,6 +34,14 @@ snippets:
     # https://github.com/projectbluefin/dakota/issues/1973
     rm -rf /usr/lib/firmware/qcom/
 
+    # Se embarcou no trem, coragem!
+    rm -rf /usr/lib/firmware/arm
+    rm -rf /usr/lib/firmware/dell
+    rm -rf /usr/lib/firmware/HP
+    rm -rf /usr/lib/firmware/LENOVO
+    rm -rf /usr/lib/firmware/nvidia
+    rm -rf /usr/lib/firmware/yamaha
+
     # ##########################################################################
     # Descartados no Utah
     rm /usr/bin/analyze
