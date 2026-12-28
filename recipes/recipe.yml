@@ -16,7 +16,6 @@ stages:
           - install_yaru.sh
           - install_brave.sh
           - install_littlesnitch.sh
-          - install_msfonts.sh
 
 modules:
   # Copy files built above #####################################################
@@ -39,11 +38,6 @@ modules:
     from: prepare
     src: /tmp/brave/opt
     dest: /usr/lib/opt
-
-  - type: copy
-    from: prepare
-    src: /tmp/msfonts/TTF
-    dest: /usr/share/fonts/msfonts
 
   - type: copy
     from: prepare
