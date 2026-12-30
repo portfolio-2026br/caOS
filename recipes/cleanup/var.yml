@@ -8,13 +8,9 @@ snippets:
 
     # ### Apenas recursos sendo usados ou necessários devem permanecer instalados
 
-    # --------------------------------------------------------------------------------
-    # O flatpak veio configurado de forma muito estranha de upstream
-    # Apagar TUDO e avaliar
-    # --------------------------------------------------------------------------------
-
     # Resíduos ou aplicações consideradas nocivas
     # Eu quero remover isto do ambiente de build
+
     rm -rf /var/lib/fedora-third-party
     rm -rf /var/lib/flatpak
     rm -rf /var/lib/malcontent-timerd

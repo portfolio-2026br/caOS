@@ -8,10 +8,11 @@ snippets:
 
     # ### Apenas recursos sendo usados ou necessários devem permanecer instalados
 
+    # Resíduos ou aplicações consideradas nocivas
+    # Eu quero remover isto do ambiente de build
+
     # --------------------------------------------------------------------------------
     # O flatpak veio configurado de forma muito estranha
     # Apagar TUDO tornou o problema gerenciável
     # --------------------------------------------------------------------------------
-
-    # Limpar flatpak
     rm -rf /usr/share/flatpak/preinstall.d

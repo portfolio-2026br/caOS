@@ -55,8 +55,7 @@ modules:
   - from-file: sh-initial_clean.yml
   - from-file: cleanup/flatpak.yml
   - from-file: cleanup/gnome.yml
-  - from-file: cleanup/mustdie.yml
-  - from-file: cleanup/unused.yml
+  - from-file: cleanup/var.yml
 
   # Instalação de fontes e flatpaks ############################################
   - from-file: common-fonts.yml

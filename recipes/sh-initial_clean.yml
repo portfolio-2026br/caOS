@@ -6,108 +6,12 @@ snippets:
   - |
     set -euo pipefail
 
-    # Remover suporte ao distrobox
-    rm -f /usr/bin/distrobox*
-
-    rm -f /usr/share/bash-completion/completions/distrobox
-    rm -rf /usr/share/licenses/bluefin/distrobox
-    rm -f /usr/share/man/man1/distrobox*
-
-    # Remover suporte ao CUPS
-    rm -f /etc/apparmor.d/abstractions/cups-client
-    rm -rf /etc/cups
-    rm -rf /etc/cupshelpers
-    rm -f /etc/dbus-1/system.d/cups.conf
-    rm -f /etc/pam.d/cups
-    rm -f /etc/systemd/system/cups*
-    rm -f /etc/systemd/system/multi-user.target.wants/cups*
-    rm -f /etc/systemd/system/sockets.target.wants/cups*
-
-    rm -f /usr/bin/cups*
-    rm -rf /usr/lib/cups
-    rm -f /usr/lib/python3.14/site-packages/cups.cpython-314-x86_64-linux-gnu.so
-    rm -rf /usr/lib/python3.14/site-packages/cupshelpers
-    rm -rf /usr/lib/python3.14/site-packages/cupshelpers-1.0-py3.14.egg-info
-    rm -f /usr/lib/systemd/system/cups*
-    rm -f /usr/lib/sysusers.d/cups.conf
-    rm -rf /usr/lib/x86_64-linux-gnu/cups
-    rm -f /usr/libexec/cups-pk-helper-mechanism
-    rm -f /usr/share/applications/cups.desktop
-
-    rm -rf /usr/share/cups
-    rm -rf /usr/share/doc/cups
-
-    rm -f /usr/share/man/man1/cups*
-    rm -f /usr/share/man/man5/cups*
-    rm -f /usr/share/man/man8/cups*
-    rm -rf /usr/share/ppd/cupsfilters
-    rm -f /usr/share/system-config-printer/cupspk.py
-
-    # Remover suporte ao samba
-    rm -rf /etc/apparmor.d/abstractions/samba
-    rm -f /etc/apparmor.d/samba*
-    rm -rf /etc/samba
-
-    rm -f /usr/bin/samba*
-    rm -f /usr/bin/smbd
-    rm -f /usr/bin/smbcacls
-    rm -f /usr/bin/smbclient
-    rm -f /usr/bin/smbcontrol
-    rm -f /usr/bin/smbcquotas
-    rm -f /usr/bin/smbd
-
-    rm -rf /usr/libexec/samba
-
-    # Programas uBlue que eu, na maioria dos casos, nem sei para que servem
-    rm -f /usr/bin/incus
-    rm -f /usr/bin/incus-migrate
-    rm -f /usr/lib/modules-load.d/incus.conf
-    rm -f /usr/lib/systemd/system/incus-*
-    rm -f /usr/lib/sysusers.d/incus.conf
-    rm -f /usr/lib/tmpfiles.d/incus.conf
-    rm -rf /usr/libexec/incus
-    rm -f /usr/share/bash-completion/completions/incus
-
-    rm -f /usr/bin/uwelcome
-    rm -f /etc/profile.d/uwelcome.sh
-
-    # Correção ignorada, por enquanto.
+    # Correção adequada ignorada. Eu não sei o que fazer quanto a isto, por enquanto.
     # usr/lib/python3.14/site-packages/setuptools-83.0.0.dist-info/METADATA:1
-
-    rm -f /usr/bin/umotd
-    rm -f /usr/bin/tailscaled  # este está em uso mas eu quero que morra
-    rm /usr/share/applications/org.projectbluefin.dakota.TailscaleSetup.desktop
-    rm -f /usr/bin/tailscale
-    rm -f /etc/systemd/system/multi-user.target.wants/tailscaled.service
-    rm -f /usr/lib/systemd/system/tailscaled.service
-    rm -f /usr/bin/syncthing
-    rm -f /usr/bin/gum
-    rm -f /usr/bin/cosign
-
-    rm /usr/share/applications/vim.desktop
-    rm /usr/bin/vim
-    rm /usr/bin/vimdiff
-    rm /usr/bin/vimtutor
-    rm -rf /usr/share/vim
 
     # Estão em uso e/ou são necessárias
     # rm -f /usr/bin/skopeo    # é necessário na atualização
-    # rm -f /usr/bin/uupd      # este parece ser útil manter
+    # rm -f /usr/bin/uupd      # este parece ser útil
 
-    # Must die app: CUPS
-    # Must die app: distrobox
-    # Must die app: samba
-    # Must die app: snap (RIP) <- Removido upstream
-    # Must die app: tailscale
-    # Must die app: vim (RIP)
-
-    # Unused: cosing
-    # Unused: gum
-    # Unused: incus
-    # Unused: syncthing
-    # Unused: uwelcome
-
-    # Must die because unused
-    # Unused: malcontent
-    # Unused: yelp
-    # Unused: tour
+scripts:
+  - remove_package.sh

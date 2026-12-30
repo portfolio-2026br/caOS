@@ -43,3 +43,42 @@ function do_safe_get() {
 		exit 1
 	fi
 }
+
+# Esta é uma estratégia muito agressiva e pouco recomendável. Contudo, se upstream
+# ofertar um método melhor, basta substituir.
+#
+# E não há outro método para se chegar ao objetivo. Eu olhei em muitos lugares!
+# Nada sugere que no curto prazo upstream irá criar alguma lista de pacotes. Algo como:
+# $ rpm -ql lista os arquivos instalados por um pacote.
+function _remove_pacote() {
+	PACOTE="$1"
+	LOCAL="$2"
+
+	# Estratégia muito agressiva
+	REMOVER=$(find "$LOCAL" -iname "$PACOTE*" 2> /dev/null)
+	echo "I -----------------------------------------------------------"
+
+	for item in $REMOVER; do
+		echo "Remover: $item"
+
+		if [[ -f "$item" ]]; then
+			rm -- "$item"
+		elif [[ -d "$item" ]]; then
+			rm -r -- "$item"
+		else
+			echo "Não existe ou não é arquivo regular nem diretório: $item"
+		fi
+	done
+	echo "F -----------------------------------------------------------"
+}
+
+function do_remove_pacote() {
+	_remove_pacote "$1" "/usr"
+	_remove_pacote "$1" "/etc"
+}
+
+function do_remove_pacote_2() {
+	rm -f /usr/bin/samba*
+	rm -rf /usr/libexec/samba
+	_remove_pacote "$1" "/etc"
+}

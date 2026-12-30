@@ -97,6 +97,7 @@ system:
 
     # Bluefin
     - gnome-remote-desktop.service
+    - gvfs-gphoto2-volume-monitor.service
     - netavark-firewalld-reload.service
     - nvme-discoverd.service
     - speech-dispatcherd.service
