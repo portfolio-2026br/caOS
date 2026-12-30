@@ -20,4 +20,6 @@ snippets:
 
     ### Isto não foi configurado automaticamente ###############################
     # Isto não funciona no ambiente de build, mas desejo documentar
+    # xdg-settings get default-web-browser
+    # xdg-mime query default x-scheme-handler/https
     xdg-settings set default-url-scheme-handler https brave-origin.desktop
