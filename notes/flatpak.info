@@ -152,11 +152,6 @@ for i in $(flatpak list --app --columns=application); do
     flatpak override --user --reset "$i"
 done
 
-# ── Substituído ───────────────────────────────────────────────────────────────
-# Precisa IPC e X11 e usa mais CPU que as alternativas testadas
-flatpak override --user \
-    --unshare=network \
-    --nodevice=all \
-    --nofilesystem=host \
-    --filesystem=xdg-download \
-    org.videolan.VLC
+# ── Remover permissão para background ─────────────────────────────────────────
+flatpak permission-set background background org.gnome.Calculator no
+flatpak permission-set background background org.gnome.clocks no
