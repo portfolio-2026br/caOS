@@ -107,20 +107,7 @@ limpar.
 
 A partir de uma máquina com uma versão do Bluefin Dakota instalada:
 
-- Primeiro, faça o _rebase_ para a imagem não assinada, a fim de instalar as chaves de assinatura e as políticas
-  corretas:
-
-  ```shell
-  sudo bootc switch ghcr.io/portfolio-2026br/caos
-  ```
-
-- Reinicie o computador para realizar o _rebase_:
-
-  ```shell
-  systemctl reboot
-  ```
-
-- Faça _rebase_ para a imagem assinada (esperar nova versão, ocorreu erro ao usar a mesma versão):
+- Faça _rebase_ para a imagem assinada:
 
   ```shell
   sudo bootc switch --enforce-container-sigpolicy ghcr.io/portfolio-2026br/caos
@@ -131,5 +118,9 @@ A partir de uma máquina com uma versão do Bluefin Dakota instalada:
   ```shell
   systemctl reboot
   ```
+
+Embora eu ainda não saiba se isto funciona realmente (o `ostree` não está funcional no Dakota), eu posso afirmar que
+toda informação necessária foi passada ao `bootc`, o comando foi testado em uma instalação nova e tudo parece funcionar.
+Se não funcionar, o `bootc` falhou! A solicitação é inequívoca: instale e valide assinaturas.
 
 <p align="right">(<a href="#header">voltar ao topo</a>)</p>
