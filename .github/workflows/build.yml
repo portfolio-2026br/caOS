@@ -57,31 +57,46 @@ jobs:
             download.copr.fedorainfracloud.org:443
             downloads.sourceforge.net:443
             downloads.sourceforge.net:80
+            dtw-mirror.rackgenius.com:443
             extensions.gnome.org:443
             fedora-mirror-atl.gigsouth.com:443
-            fedora.mirror.constant.com:443
+            fedora.ipacct.com:443
             fedora.mirror.constant.com:80
+            fedora.mirrorservice.org:443
             fedoraproject-updates-archive.fedoraproject.org:443
             flathub.org:443
             fonts.google.com:443
             fonts.gstatic.com:443
+            ftp-stud.hs-esslingen.de:443
+            ftp.otenet.gr:443
             get.trivy.dev:443
             ghcr.io:443
             gigenet.dl.sourceforge.net:443
             gigenet.dl.sourceforge.net:80
             github.com:443
             go.microsoft.com:443
+            mirror.23m.com:443
+            mirror.cov.ukservers.com:443
+            mirror.cpsc.ucalgary.ca:443
             mirror.cs.princeton.edu:443
             mirror.cs.siue.edu:443
+            mirror.cs.siue.edu:80
+            mirror.csclub.uwaterloo.ca:443
+            mirror.dst.ca:443
             mirror.gcr.io:443
-            mirror.math.princeton.edu:443
+            mirror.karneval.cz:443
+            mirror.lstn.net:443
             mirror.math.princeton.edu:80
+            mirror.plusline.net:443
             mirror.servaxnet.com:443
+            mirror.slu.cz:443
             mirror.web-ster.com:443
             mirror.web-ster.com:80
+            mirror.yandex.ru:443
             mirrors.fedoraproject.org:443
             mirrors.mit.edu:443
             mirrors.rc.rit.edu:443
+            mirrors.rc.rit.edu:80
             negativo17.org:443
             netactuate.dl.sourceforge.net:443
             netactuate.dl.sourceforge.net:80
@@ -96,9 +111,9 @@ jobs:
             production.cloudfront.docker.com:443
             psychz.dl.sourceforge.net:443
             psychz.dl.sourceforge.net:80
-            pubmirror1.math.uh.edu:443
             pubmirror1.math.uh.edu:80
             pubmirror2.math.uh.edu:443
+            pubmirror2.math.uh.edu:80
             quay.io:443
             raw.githubusercontent.com:443
             registry-1.docker.io:443
@@ -108,8 +123,6 @@ jobs:
             s3.us-east-1.amazonaws.com:443
             schema.blue-build.org:443
             tuf-repo-cdn.sigstore.dev:443
-            update.code.visualstudio.com:443
-            vscode.download.prss.microsoft.com:443
 
       # the build is fully handled by the reusable github action
       - name: Build Custom Image
