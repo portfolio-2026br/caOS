@@ -49,6 +49,15 @@ do_remove_pacote org.projectbluefin.dakota.TailscaleSetup
 do_remove_pacote gvfs-gphoto2-volume-monitor
 do_remove_pacote systemd-nsresourced
 
+# Não faz parte de ambiente desktop padrão
+do_remove_pacote gnome-shell-test-tool
+do_remove_pacote gprof
+do_remove_pacote gtester
+do_remove_pacote passim
+do_remove_pacote_2 protoc
+do_remove_pacote vmware
+do_remove_pacote ydotool
+
 function do_remove_a11y() {
 	# Conforme vemos em https://lists.centos.org/pipermail/centos/2017-October/341338.html
 	# Este é um hack horrível, mas necessário. Mundo Linux não é bom em manter organizado

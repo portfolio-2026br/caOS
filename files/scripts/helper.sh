@@ -78,7 +78,7 @@ function do_remove_pacote() {
 }
 
 function do_remove_pacote_2() {
-	rm -f /usr/bin/samba*
-	rm -rf /usr/libexec/samba
+	rm -f /usr/bin/"$1"*
+	rm -rf /usr/libexec/"$1"*
 	_remove_pacote "$1" "/etc"
 }
